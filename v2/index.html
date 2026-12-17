@@ -1,0 +1,335 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>E06 V2 — Premium-model refinement vs DeepSeek V1 | Physika benchmark</title>
+<meta name="description" content="E06 V2: Claude Opus 5.5 targeted refinement of the DeepSeek V1 Physika benchmark — VESPER film, rich-wall fracture robustness, baked debris in Three.js, dense-contact benchmark, Tear QA.">
+<link rel="stylesheet" href="style.css">
+<style>
+  .g2 { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
+  .g3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 14px; }
+  .g4 { display: grid; grid-template-columns: repeat(4, 1fr); gap: 14px; }
+  @media (max-width: 860px) { .g2, .g3, .g4 { grid-template-columns: 1fr; } }
+  figure { margin: 0; }
+  figure img, figure video { width: 100%; border-radius: 12px; border: 1px solid var(--line); background: #000; }
+  figcaption { font-size: 12.5px; color: var(--muted); margin-top: 6px; }
+  .vlabel { font: 600 11px var(--mono); letter-spacing: .12em; text-transform: uppercase; }
+  .v1 { color: var(--amber); } .v2 { color: var(--teal); }
+  table { width: 100%; border-collapse: collapse; font-size: 13.5px; }
+  th, td { text-align: left; padding: 9px 12px; border-bottom: 1px solid var(--line); vertical-align: top; }
+  th { font-weight: 600; color: var(--muted); font-size: 12px; letter-spacing: .04em; }
+  td.n { font-family: var(--mono); white-space: nowrap; }
+  .sync { display: flex; gap: 10px; align-items: center; margin: 12px 0 4px; flex-wrap: wrap; }
+  .sync button { background: var(--sand); color: #0a1514; border: 0; border-radius: 999px; padding: 8px 16px; font: 600 13px var(--sans); cursor: pointer; }
+  .sync button.ghost { background: transparent; color: var(--sand); border: 1px solid var(--line); }
+  .sync input[type=range] { flex: 1; min-width: 200px; accent-color: var(--teal); }
+  .sync output { font: 12px var(--mono); color: var(--muted); min-width: 64px; }
+  section.block { padding: 30px 0 8px; }
+  h2 { font: 500 30px/1.1 var(--serif); margin: 0 0 6px; }
+  h3 { font: 600 15px var(--sans); margin: 0 0 6px; }
+  ul.clean { padding-left: 18px; margin: 6px 0; } ul.clean li { margin: 4px 0; }
+  .note { border-left: 3px solid var(--amber); padding: 8px 12px; background: rgba(230,163,92,.07); border-radius: 0 10px 10px 0; font-size: 13.5px; }
+  .ok { border-left-color: var(--good); background: rgba(111,208,138,.07); }
+  iframe.app { width: 100%; aspect-ratio: 16 / 9; border: 1px solid var(--line); border-radius: 12px; background: #07100f; }
+  .card .table-wrap table { min-width: 0; }
+  code { font: 12.5px var(--mono); background: rgba(240,226,204,.07); padding: 1px 5px; border-radius: 5px; }
+</style>
+</head>
+<body>
+<header class="hero">
+  <div class="wrap">
+    <div class="eyebrow">E06 · V2 · Premium-model refinement</div>
+    <h1>What did a premium-model pass add to the DeepSeek V1 baseline?</h1>
+    <p class="lede">Claude Opus 5.5 ran a focused refinement of the completed DeepSeek V4.1 Flash benchmark: an independent review first, then targeted work on the film, fracture robustness, baked debris in Three.js and benchmark integrity. V1 is untouched and still live at <a href="../">the V1 showcase</a>. Every V2 number below was measured locally on the M4 Pro, £0.</p>
+    <div class="chips">
+      <span class="chip">V1 manifest re-verified 49/49 sha256 OK</span>
+      <span class="chip">Branch <code>v2/claude-opus-refinement</code></span>
+      <span class="chip">Blender 5.2.5 · Physika 0.2.1 · Forma 0.4.6 · Three 0.181 · Tear 0.4.0</span>
+    </div>
+  </div>
+</header>
+
+<nav class="tabs" role="tablist"><div class="wrap">
+  <button class="tab active" data-tab="sum" role="tab">Summary</button>
+  <button class="tab" data-tab="c" role="tab"><span class="k">C</span> VESPER film</button>
+  <button class="tab" data-tab="a" role="tab"><span class="k">A</span> Fracture robustness</button>
+  <button class="tab" data-tab="b" role="tab"><span class="k">B</span> Baked debris</button>
+  <button class="tab" data-tab="d" role="tab"><span class="k">D</span> Benchmark integrity</button>
+  <button class="tab" data-tab="tear" role="tab">Tear QA</button>
+  <button class="tab" data-tab="review" role="tab">Independent review</button>
+  <button class="tab" data-tab="method" role="tab">Time &amp; method</button>
+</div></nav>
+
+<main class="wrap">
+
+<!-- ======================================================= SUMMARY -->
+<section class="panel active" id="sum">
+  <section class="block">
+    <div class="kicker">Incremental value, measured</div>
+    <h2>V1 → V2 at a glance</h2>
+    <div class="table-wrap"><table>
+      <tr><th>Area</th><th>V1 (DeepSeek)</th><th>V2 (Opus)</th><th>Evidence</th></tr>
+      <tr><td>Film glass</td><td>EEVEE, opaque amber "resin"; V1 recorded Cycles Metal as unusable (&gt;2 min per frame)</td><td>Cycles Metal GPU at 960×540, 16 spp + OIDN: real transmission, refraction and amber volume absorption</td><td>C tab, matched stills</td></tr>
+      <tr><td>Film physics</td><td>Glass chips fly before the striker arrives (also present in V1)</td><td>Root cause found (Physika's 10 mm contact skin plus a 2 mm landing counts as a "hard impact"). Now 0.0 mm pre-impact motion and 0 chips before impact</td><td><code>c_verify_v2.py</code></td></tr>
+      <tr><td>Rich SABR wall</td><td>Rejected; shipped a simplified slab</td><td>The <b>unmodified</b> rich design fractures through an ashlar decomposition: 13/15 parts fractured, 63 shards, 258 bonds</td><td>A tab, sweeps (0/25 → 37 tries in total)</td></tr>
+      <tr><td>Three.js debris</td><td>Rigid blocks only</td><td>511 baked Physika chips plus dust puffs at break events: +222 KB, 0.023 ms CPU per update, baked mode only</td><td>B tab, live app</td></tr>
+      <tr><td>Stress benchmark</td><td>Separated single-layer drop (11 cm gaps, no body–body contact)</td><td>Added dense 10-high towers: Physika <b>13.6×</b> (1k) and <b>15.3×</b> (4k) faster, both solvers 0 towers toppled</td><td>D tab</td></tr>
+      <tr><td>Tear</td><td>2 models + 5 properties</td><td>+5 properties on the new FX layer, 2 planted defects. One survived until a boundary generator was added</td><td>Tear tab</td></tr>
+    </table></div>
+    <div class="g3" style="margin-top:14px">
+      <div class="card"><span class="tag good">Clear gain</span><h3 style="margin-top:8px">Film and fracture</h3><p class="small muted">The biggest improvements were creative and diagnostic: material credibility, a premature-break bug carried over from V1, and a working route for the rich wall.</p></div>
+      <div class="card"><span class="tag info">Corrected</span><h3 style="margin-top:8px">V1 claims revised</h3><p class="small muted">"Cycles Metal unusable" was most likely first-run kernel compilation (8.7 s per frame once warm). The 7.11× speed-up does not cover dense contact; on that case Physika's advantage is larger.</p></div>
+      <div class="card"><span class="tag warn">Cost</span><h3 style="margin-top:8px">Overran the 30–45 min target</h3><p class="small muted">About 1 h 50 min of wall clock in total (16:45 → 18:35 UTC). About 70 min of that was Cycles render time: a 38 min first run that was discarded after the pre-impact chip defect was found, then a 32 min final render. See Time &amp; method.</p></div>
+    </div>
+  </section>
+</section>
+
+<!-- ======================================================= C FILM -->
+<section class="panel" id="c">
+  <section class="block">
+    <div class="section-head"><div><div class="kicker">Primary creative task</div><h2>VESPER · L'Heure Bleue: V1 vs V2</h2></div>
+      <p>Same Physika glass pipeline and comparable masses (90 kg flacon, 9 kg striker), re-art-directed: a new Forma flacon, a blue-hour dark-field set, Cycles glass, a new camera and new typography. Silent by choice: no music, and no SFX were added.</p></div>
+    <div class="g2">
+      <figure><div class="vlabel v1">V1 · DeepSeek · EEVEE</div><video id="vid1" src="../media/c/vesper_cinematic_v1.mp4" muted playsinline preload="auto" poster="../media/c/vesper_poster.jpg"></video></figure>
+      <figure><div class="vlabel v2">V2 · Opus · Cycles</div><video id="vid2" src="media/c/vesper_cinematic_v2.mp4" muted playsinline preload="auto" poster="media/c/vesper_v2_poster.jpg"></video></figure>
+    </div>
+    <div class="sync"><button id="sync-play">Play both</button><button class="ghost" id="sync-restart">Restart</button><input id="sync-scrub" type="range" min="0" max="10" step="0.0417" value="0" aria-label="Scrub both films"><output id="sync-out">0.00 s</output></div>
+    <p class="small muted">Both films are 10.0 s at 24 fps and 1280×720. V2 was rendered at 960×540 and upscaled with Lanczos; type is set at 1280×720.</p>
+
+    <h3 style="margin-top:22px">Matched frames (same timestamps)</h3>
+    <div class="g4" id="matched"></div>
+
+    <div class="g2" style="margin-top:18px">
+      <div class="card"><h3>What changed and why</h3><ul class="clean small">
+        <li><b>Glass:</b> Principled transmission with IOR 1.52 plus <i>Volume Absorption</i> (amber, density 1.35). Colour now comes from thickness, so the base reads deep and the edges read clear. V1's orange came from an emissive "halo card", which has been removed.</li>
+        <li><b>Form:</b> new Forma flacon v2 with 16 cut facets, a weighted base and an eased shoulder (V1 had 8 facets). It is watertight, genus 0, and accepted by Physika at count 80 / seed 9 (6/12 in the sweep).</li>
+        <li><b>Light:</b> dark-field. A blue pool on an ink cyclorama sits behind the product, and two strip rims draw the facet edges. The palette finally matches the "blue hour" name.</li>
+        <li><b>Motion:</b> the striker is faster (6.9 m/s, so the glass shatters instead of slumping) and slows after contact. Fracture detail is 3. Slow motion is still 5×.</li>
+        <li><b>Camera:</b> an 85→68 mm macro opening on the shoulder and stopper, a wider frame before contact, then a crane up and back that leaves the upper cyclorama empty for the end card.</li>
+        <li><b>Type:</b> Italiana and Tenor Sans, both SIL OFL 1.1 (licences shipped in <code>v2/fonts/</code>). No type over the product or the impact. The lockup sits in the dark upper third, and the technical credit line has been removed from the film.</li>
+      </ul></div>
+      <div class="card"><h3>Rendering alternatives tested before committing</h3>
+        <div class="table-wrap"><table>
+          <tr><th>Setting</th><th>s / frame</th><th>Note</th></tr>
+          <tr><td>Cycles GPU 960×540, 64 spp, motion blur</td><td class="n">8.7–62.6</td><td>Busy shatter frames are about 7× the cost of the opening</td></tr>
+          <tr><td>Cycles GPU 24 spp, 8 transmission bounces</td><td class="n">9.5–28.1</td><td>Look pass</td></tr>
+          <tr><td>…with motion blur off / dust hidden</td><td class="n">23.0 / 28.2</td><td>Not the cost driver; overlapping refractive shards are</td></tr>
+          <tr><td><b>Final:</b> 16 spp + OIDN (albedo+normal), 6 transmission bounces, 2 instances</td><td class="n" id="c-rt">—</td><td>Two cooperating Blender instances (placeholder + no-overwrite)</td></tr>
+        </table></div>
+        <p class="small muted" style="margin-top:8px">V1's "Cycles Metal &gt;2 min, no output" was not reproduced: the first warm frame took 8.7 s. The likely cause is first-run Metal kernel compilation.</p>
+      </div>
+    </div>
+
+    <div class="note" style="margin-top:16px"><b>Physics defect found and fixed (also present in V1).</b> The first full V2 render showed glass chips around the neck from about frame 30, before the striker arrives at frame 66. Diagnosis on the baked takes: every shard jumps exactly +10 mm from frame 1 to frame 2 in <i>both</i> V1 and V2, which is Physika's contact skin. The landing that follows is classed as a hard impact and emits chips: 167 chips at strength 0.35, 64 at strength 1.0. Seating the flacon 10 mm above the plinth gives <b>0.0 mm pre-impact motion and 0 chips before impact</b>, with the first chip at frame 68. Seating it 12 mm above brings back 64 chips, so the emission is triggered by a 2 mm drop. The defective frames were discarded and kept as evidence (<code>renders/v2-frames-defective-prebake/</code>).</div>
+    <div class="g3" style="margin-top:14px">
+      <div class="card tight"><span class="sub">Bake (final)</span><span class="big" id="c-bake">—</span><span class="sub">75 bodies · 193 bond breaks · 2,468 chips</span></div>
+      <div class="card tight"><span class="sub">Pre-impact shard motion</span><span class="big">0.0 mm</span><span class="sub">V1 take: +10 mm pop at frame 2, chips before impact</span></div>
+      <div class="card tight"><span class="sub">Film file</span><span class="big" id="c-size">—</span><span class="sub">Showcase copy: H.264 CRF 23, 1280×720, 24 fps, 10.0 s (CRF 18 master 43 MB; V1 film 5.8 MB)</span></div>
+    </div>
+    <div class="card" style="margin-top:14px"><h3>Remaining weaknesses (self-assessed; no independent human acceptance yet)</h3><ul class="clean small" id="c-weak">
+      <li>Shatter frames carry flat, white, rectangular reflections of the strip lights on large cut faces. They are physically plausible but read slightly like stickers; a softer gradient on the strip lights would help.</li>
+      <li>Large shards keep the facet silhouette. Fracture count 80 is a compromise with Physika's acceptance limits.</li>
+      <li>960×540 upscaled to 720p is visibly softer than a native 1080p Cycles render, which would take about 4× the time.</li>
+      <li>After impact, the body of the shattered flacon reads dark and smoky rather than amber, because overlapping refractive shards absorb most of the light.</li>
+      <li>The floor still reads grey-blue rather than true ink; the end-card fine print ("EXTRAIT DE PARFUM · 50 ML") touches the debris horizon and is barely legible.</li>
+      <li>The playbook's video-quality rule says never to upscale code-made video. Rendering at 960×540 and upscaling is a recorded deviation, made to keep the render inside an affordable budget.</li>
+      <li>Film grain roughly doubles the file size against V1 (12.3 MB vs 5.8 MB).</li>
+      <li>No sound design.</li>
+    </ul></div>
+  </section>
+</section>
+
+<!-- ======================================================= A FRACTURE -->
+<section class="panel" id="a">
+  <section class="block">
+    <div class="section-head"><div><div class="kicker">Fracture robustness</div><h2>Fracturing the rejected rich SABR wall without simplifying it</h2></div>
+      <p>V1 shipped a plain slab because Physika 0.2.1 rejected the ornamented wall. V2 used the same V1 rich GLB with no edits to its design.</p></div>
+    <div class="g2">
+      <div class="card"><h3>Why it fails: source plus sweeps</h3>
+        <p class="small muted">Physika's cutter throws whenever a Voronoi cell's clip of the solid splits into more than one piece (<code>engine/solvers/fracture/cut.cpp:192</code>; the README states "Disconnected cells … are rejected"). Overhangs and recesses make that likely for almost any seed.</p>
+        <div class="table-wrap"><table>
+          <tr><th>Attempt (stone, counts 40–160 × 5 seeds)</th><th>Accepted</th></tr>
+          <tr><td>Rich wall as authored</td><td class="n">0 / 25</td></tr>
+          <tr><td>Planar decimate (cleanup)</td><td class="n">0 / 25</td></tr>
+          <tr><td>Voxel remesh 15 mm (watertight resample)</td><td class="n">1 / 25 · 86k faces</td></tr>
+          <tr><td>R1: niche 24→15 cm deep (membrane hypothesis)</td><td class="n">0 / 25</td></tr>
+          <tr><td>R2: R1 + ornaments seated deeper</td><td class="n">0 / 25</td></tr>
+          <tr><td colspan="2" class="small muted">Feature bisection (counts 56/120 × 3 seeds): base slab + plinth + cornices only 2/6; with niche 0/6; pilasters 0/6; diamonds 1/6; roundels 2/6; boss + ring 2/6. The fragility is general to concave solids, not caused by one ornament.</td></tr>
+        </table></div>
+        <p class="small muted" style="margin-top:8px"><b>Failed hypothesis:</b> the 4 cm niche membrane was not the cause (R1/R2 still 0/25).</p>
+      </div>
+      <div class="card"><h3>What worked: ashlar decomposition</h3><ol class="small" style="padding-left:18px;margin:6px 0">
+        <li>Exact-boolean intersect of the unmodified rich wall with a 5×3 running-bond grid.</li>
+        <li>Split loose islands: the step Physika refuses to do itself.</li>
+        <li>Physika precut per part with a seed search, falling back to an intact block.</li>
+        <li>Cross-part breakable <i>Fixed</i> bonds cloned from Physika's own bond objects (median threshold 1,083).</li>
+      </ol>
+      <div class="table-wrap"><table>
+        <tr><td>Parts</td><td class="n">15 (13 fractured first-seed, 2 intact)</td></tr>
+        <tr><td>Seed tries in total</td><td class="n">37 (the 2 niche-membrane parts came out of the boolean non-manifold)</td></tr>
+        <tr><td>Shards / bonds</td><td class="n">63 / 258 (152 cross-part) · V1 slab 56 / 181</td></tr>
+        <tr><td>Prep time</td><td class="n">16.2 s (rigid) · FX variant also emits chips + dust per part</td></tr>
+        <tr><td>Bake: Physika vs Blender</td><td class="n">3.97 s vs 5.76 s</td></tr>
+        <tr><td>Pre-impact drift (frame 20)</td><td class="n">0.01 mm vs 0.84 mm</td></tr>
+        <tr><td>Physika FX bake</td><td class="n">35.8 s (V1 slab 2.1 s): 13 separate debris and dust records</td></tr>
+      </table></div></div>
+    </div>
+    <h3 style="margin-top:20px">Matched renders: rich wall, same V1 scene, camera and striker</h3>
+    <div class="g4" id="a-grid"></div>
+    <div class="g2" style="margin-top:14px">
+      <figure><img src="../media/a/physika_0072.jpg" alt="V1 simplified wall, Physika, frame 72"><figcaption><span class="vlabel v1">V1</span> simplified slab, Physika, frame 72</figcaption></figure>
+      <figure><img src="media/a/rich_physika-fx_0072.jpg" alt="V2 rich wall, Physika, frame 72"><figcaption><span class="vlabel v2">V2</span> unmodified rich design, Physika + FX, frame 72</figcaption></figure>
+    </div>
+    <div class="note" style="margin-top:14px"><b>Honest caveats.</b> The ashlar partition imprints straight course seams in the break pattern, so the wall reads as built masonry rather than a monolithic carved panel; jittered or rotated partition planes are the next step. As authored, the niche sits on the face away from the camera, so the camera sees the pilasters, diamonds, roundels and boss. Blender still topples the wall as one piece at identical bond thresholds, the same threshold-semantics gap V1 recorded.</div>
+  </section>
+</section>
+
+<!-- ======================================================= B DEBRIS -->
+<section class="panel" id="b">
+  <section class="block">
+    <div class="section-head"><div><div class="kicker">Destruction quality in Three.js</div><h2>Baked chips and dust without breaking the budget</h2></div>
+      <p>Physika's debris point cache (511 chips) becomes a quantised sidecar played on a single <code>InstancedMesh</code>. Dust puffs are placed at clustered chip-birth events from the same bake, so they are <b>bake-informed but procedural in look</b>, not Physika's OpenVDB smoke. Runtime Rapier mode never shows this layer.</p></div>
+    <iframe class="app" src="b/index.html" title="Minaret Fall V2 app" loading="lazy"></iframe>
+    <p class="small muted">Live app. Use the <b>Baked FX</b> toggle for an A/B comparison; it is disabled in Runtime Rapier mode.</p>
+    <div class="g3" style="margin-top:10px">
+      <figure><img src="media/b/baked_nofx_t2.35.jpg" alt="Baked, no FX, 2.35 s"><figcaption>Baked GLB only (V1 behaviour), 2.35 s</figcaption></figure>
+      <figure><img src="media/b/baked_fx_t2.35.jpg" alt="Baked with FX, 2.35 s"><figcaption>+ V2 chips and dust, 2.35 s</figcaption></figure>
+      <figure><img src="media/b/baked_fx_t3.2.jpg" alt="Baked with FX, 3.2 s"><figcaption>+ V2 chips and dust, 3.2 s</figcaption></figure>
+    </div>
+    <div class="table-wrap" style="margin-top:14px"><table>
+      <tr><th>Measure (headless Chrome, Metal ANGLE)</th><th>FX off</th><th>FX on</th></tr>
+      <tr><td>Payload</td><td class="n">GLB 298,524 B</td><td class="n">+ fx.bin 221,774 B (110 KB gzip) + fx.json 10,679 B</td></tr>
+      <tr><td>Sidecar vs GLB / vs total page payload</td><td class="n">—</td><td class="n">+74% / +6.5% (the bundle is 2.83 MB, mostly Rapier WASM)</td></tr>
+      <tr><td>FX CPU per update (3,600-update aggregate)</td><td class="n">—</td><td class="n">0.023 ms</td></tr>
+      <tr><td>Render submit median / p95 (3 × 360 steps)</td><td class="n">0.10 / 0.20 ms</td><td class="n">0.10 / 0.20 ms</td></tr>
+      <tr><td>Draw calls added</td><td class="n">—</td><td class="n">2 (chips instanced, dust points)</td></tr>
+      <tr><td>Quantisation step</td><td class="n">—</td><td class="n">0.28 / 0.19 / 0.21 mm (x/y/z), 12 fps, linear interpolation</td></tr>
+      <tr><td>FX visible in runtime mode</td><td class="n" colspan="2">false (checked by the harness)</td></tr>
+    </table></div>
+    <p class="small muted" style="margin-top:8px">rAF fps in headless Chrome swung between 48 and 59 across runs regardless of FX, so it is not a meaningful comparison here. The bake contains an engine outlier: one chip is launched to 297 m and some fall to −1,400 m. Chips are culled above 12 m and below the plinth. An 8 fps variant would cut the sidecar to about 148 KB.</p>
+  </section>
+</section>
+
+<!-- ======================================================= D -->
+<section class="panel" id="d">
+  <section class="block">
+    <div class="section-head"><div><div class="kicker">Benchmark integrity</div><h2>Dense contact: the case V1 never exercised</h2></div>
+      <p>V1's rig (preserved unchanged) drops single-layer 0.24 m boxes on a 0.35 m pitch, leaving 11 cm gaps, for 1 s. Its docstring says 1 cm gaps, but the code uses 11 cm. Each body lands alone, so the result measures broadphase and body–floor contact, not stacking. V2 adds 10-high towers (every body rests on another body) with the same template settings, 72 frames, and 3 trials per solver.</p></div>
+    <div class="table-wrap"><table>
+      <tr><th>Bodies</th><th>Solver</th><th>Bake median (3 trials)</th><th>All trials</th><th>RSS</th><th>Towers toppled</th><th>Lateral drift median / max</th><th>Rest-height error median / max</th></tr>
+      <tr><td class="n">1,000</td><td>Physika</td><td class="n"><b>2.57 s</b></td><td class="n">1.99 / 2.57 / 5.24</td><td class="n">256 MB</td><td class="n">0 / 100</td><td class="n">0.61 / 2.5 mm</td><td class="n">0.48 / 0.90 mm</td></tr>
+      <tr><td class="n">1,000</td><td>Blender</td><td class="n">34.91 s</td><td class="n">42.04 / 23.46 / 34.91</td><td class="n">250 MB</td><td class="n">0 / 100</td><td class="n">1.75 / 13.5 mm</td><td class="n">0.50 / 1.26 mm</td></tr>
+      <tr><td class="n">4,000</td><td>Physika</td><td class="n"><b>8.13 s</b></td><td class="n">8.13 / 9.26 / 6.99</td><td class="n">361 MB</td><td class="n">0 / 400</td><td class="n">0.51 / 3.3 mm</td><td class="n">0.50 / 0.98 mm</td></tr>
+      <tr><td class="n">4,000</td><td>Blender</td><td class="n">124.63 s</td><td class="n">115.49 / 124.63 / 145.21</td><td class="n">469 MB</td><td class="n">0 / 400</td><td class="n">1.82 / 14.8 mm</td><td class="n">0.49 / 1.31 mm</td></tr>
+    </table></div>
+    <div class="g3" style="margin-top:14px">
+      <div class="card tight"><span class="sub">Dense speed-up (1k / 4k)</span><span class="big">13.6× / 15.3×</span><span class="sub">V1 separated drop: 0.55× / 2.73× / 7.11× at 100 / 1k / 10k</span></div>
+      <div class="card tight"><span class="sub">Correctness</span><span class="big">Both pass</span><span class="sub">No toppling; Physika has about 3× tighter lateral drift; results identical across trials</span></div>
+      <figure><img src="media/d/dense1000_physika_f72.jpg" alt="1,000-body dense towers after 3 s, Physika"><figcaption>1,000 bodies after 3 s (Physika): all 100 towers standing</figcaption></figure>
+    </div>
+    <div class="note" style="margin-top:14px"><b>Limitations.</b> The dense trials ran while the V2 Cycles film render was using the GPU and part of the CPU, so absolute seconds are contended (note the 1.99–5.24 s spread). The ratios and correctness are the evidence. A first height metric wrongly assumed the 5 mm gaps stay open; it was recomputed from the saved final frames with the closed-gap pitch (<code>d_dense_zfix.py</code>). The "threshold interpretation" issue (V1 wall: 160 vs 0 breaks at identical settings) is reconfirmed on the rich wall and remains uncalibrated: identical bond settings are not an equivalent material between the solvers. 10k dense was not attempted inside the time budget.</div>
+  </section>
+</section>
+
+<!-- ======================================================= TEAR -->
+<section class="panel" id="tear">
+  <section class="block">
+    <div class="section-head"><div><div class="kicker">Regression + new code</div><h2>Tear QA for the modified application code</h2></div>
+      <p>The only modified application code is the Three.js baked-FX layer (<code>fx.js</code> and the <code>main.js</code> hooks). V1's controller is unchanged, so its suites were re-run as regression.</p></div>
+    <div class="table-wrap"><table>
+      <tr><th>Suite</th><th>Result</th></tr>
+      <tr><td>V1 PBT (<code>tear/properties.test.ts</code>)</td><td class="n">5 / 5 pass</td></tr>
+      <tr><td>V1 model <code>sim-controller</code> (200 runs)</td><td class="n">200 / 200 · 3,200 steps</td></tr>
+      <tr><td>V1 model <code>export-lifecycle</code> (200 runs)</td><td class="n">200 / 200 · 3,200 steps</td></tr>
+      <tr><td>V2 <code>v2/tear/fx.properties.test.ts</code>, nightly profile (1,000 cases per property)</td><td class="n">5 / 5 pass · 901,246 assertions · 9.9 s</td></tr>
+    </table></div>
+    <div class="g2" style="margin-top:14px">
+      <div class="card"><h3>Properties on the real <code>fx.js</code> plus the shipped sidecar</h3><ul class="clean small">
+        <li>Scrub history never leaks: <code>update(t1); update(t2)</code> equals a fresh <code>update(t2)</code>.</li>
+        <li>Chip visibility follows the bake lifecycle (born and not yet culled).</li>
+        <li>Visible chips stay inside the exported bounds.</li>
+        <li>Dust alpha is bounded and zero outside each puff's life.</li>
+        <li><i>Added after mutation testing:</i> a chip is visible from its exact birth sample and hidden one sample earlier.</li>
+      </ul></div>
+      <div class="card"><h3>Planted defects (kept separate from genuine bugs)</h3><ul class="clean small">
+        <li><b>FX1 stale hidden chip</b> (removed the zero-scale reset): caught, shrunk and replayed (<code>v2/tear/planted/FX1.replay-token.txt</code>).</li>
+        <li><b>FX2 birth off-by-one</b> (<code>&lt;</code> → <code>&lt;=</code>): <b>missed</b> by the uniform-time property, which hits the exact birth sample only about 1 in 96 times. It was caught after the boundary-targeted generator was added, then replayed from its token and reverted.</li>
+        <li><b>Genuine product bugs found by Tear: 0.</b> The genuine bug found in V2 (pre-impact chips) sits in the external Physika simulation, outside Tear's control boundary, and was found by visual review plus <code>c_verify_v2.py</code>.</li>
+      </ul></div>
+    </div>
+  </section>
+</section>
+
+<!-- ======================================================= REVIEW -->
+<section class="panel" id="review">
+  <section class="block">
+    <div class="section-head"><div><div class="kicker">Phase 1 · written before reading V1's self-assessment</div><h2>Independent initial visual assessment</h2></div>
+      <p>Frozen in commit <code>1568e4e</code> (<code>v2/review/INDEPENDENT_REVIEW.md</code>) before the V1 handover, limitations and metrics were opened.</p></div>
+    <div class="table-wrap"><table>
+      <tr><th>Experiment</th><th>Score (1–5)</th><th>Main findings</th><th>Did V1 flag it?</th></tr>
+      <tr><td>C · film</td><td class="n">2</td><td>Glass reads as plastic or wax; 8-facet low-poly silhouette; orange-on-orange palette; slump instead of shatter; type collides with debris; technical credit line inside the film</td><td>Glass and type yes. Silhouette, palette and credit line no. Pre-impact chips: neither V1 nor my initial review caught them; found during V2 rendering.</td></tr>
+      <tr><td>A · wall</td><td class="n">3</td><td>Convincing solver comparison, but the hero asset is a near-plain slab; dust slightly oversized</td><td>Yes (simplification documented)</td></tr>
+      <tr><td>B · minaret</td><td class="n">2.5</td><td>Baked playback has no chips or dust; runtime is more explosive than the bake; platform floats in a void</td><td>Yes (GLB lacks debris; runtime proxy)</td></tr>
+      <tr><td>D · stress</td><td class="n">2.5</td><td>10k still proves count, not correctness; separated single-layer rig is the easy case</td><td>Partly (dense stacks suggested as follow-up)</td></tr>
+    </table></div>
+    <div class="g3" style="margin-top:14px">
+      <figure><img src="media/review/film_sheet.jpg" alt="V1 film contact sheet"><figcaption>V1 film, own 1.2 fps contact sheet</figcaption></figure>
+      <figure><img src="media/review/a_sheet.jpg" alt="V1 A sheet"><figcaption>V1 A stills (Physika top, Blender bottom; rich design CAD)</figcaption></figure>
+      <figure><img src="media/review/bd_sheet.jpg" alt="V1 B and D sheet"><figcaption>V1 B baked/runtime, B still, D 10k</figcaption></figure>
+    </div>
+  </section>
+</section>
+
+<!-- ======================================================= METHOD -->
+<section class="panel" id="method">
+  <section class="block">
+    <div class="section-head"><div><div class="kicker">Execution record</div><h2>Time, usage and method</h2></div></div>
+    <div class="table-wrap"><table>
+      <tr><th>Item</th><th>Value</th></tr>
+      <tr><td>Model</td><td>Claude Opus 5.5 (<code>claude-opus-5-5</code>) via Claude Code; owner-authorised V2</td></tr>
+      <tr><td>Wall clock</td><td class="n" id="m-time">16:45 → — UTC 17 Dec 2026</td></tr>
+      <tr><td>Target</td><td>30–45 min of focused refinement: <b>overrun</b> (see Summary)</td></tr>
+      <tr><td>Token / usage figures</td><td>Not exposed to the agent in this harness, so not reported (no estimate given)</td></tr>
+      <tr><td>Spend</td><td>£0: no paid APIs; local Blender, Physika, Forma, Chrome and Bun</td></tr>
+      <tr><td>V1 integrity</td><td>49/49 manifest hashes re-verified before work; no V1 file edited; V2 lives in <code>v2/</code> on branch <code>v2/claude-opus-refinement</code> and at <code>/v2/</code> on Pages</td></tr>
+      <tr><td>Fonts</td><td>Italiana and Tenor Sans, SIL OFL 1.1 (copied from the local Google Fonts collection with their OFL.txt)</td></tr>
+    </table></div>
+    <div class="card" style="margin-top:14px"><h3>Evidence-based recommendation</h3><ul class="clean small">
+      <li><b>Premium-model refinement was worth it for the creative deliverable and for diagnosis.</b> The film moved from "technical demo" towards product-film credibility, and a physics defect shared with V1 was found and root-caused. Neither required new tools, only different judgement on the same stack.</li>
+      <li><b>It was not needed for the core engineering.</b> V1's install, pipelines, exports and Tear harness were reused as-is. V2 bakes, exports and tests ran through V1 scripts unchanged.</li>
+      <li><b>Adopt:</b> the fracture sweep tool and pre-seat rule (seat bodies at Physika's 10 mm skin), the ashlar decomposition for ornamented assets, and the baked-FX sidecar pattern for Three.js. Physika's advantage holds more strongly on dense contact.</li>
+      <li><b>Do not claim yet:</b> calibrated material equivalence between solvers; that the film is portfolio-ready (it needs human acceptance and probably a 1080p final render).</li>
+    </ul></div>
+  </section>
+</section>
+</main>
+
+<footer class="wrap" style="padding:30px 0 50px;color:var(--muted);font-size:12.5px">E06 V2 · original invented brand "VESPER" (not trademark-reviewed) · V1 baseline: <a href="../">../</a></footer>
+
+<script>
+  const tabs = document.querySelectorAll('.tab'), panels = document.querySelectorAll('.panel');
+  function show(id) { tabs.forEach(t => t.classList.toggle('active', t.dataset.tab === id)); panels.forEach(p => p.classList.toggle('active', p.id === id)); history.replaceState(null, '', '#' + id); }
+  tabs.forEach(t => t.addEventListener('click', () => show(t.dataset.tab)));
+  if (location.hash && document.getElementById(location.hash.slice(1))) show(location.hash.slice(1));
+  // synced film playback
+  const v1 = document.getElementById('vid1'), v2 = document.getElementById('vid2'), scrub = document.getElementById('sync-scrub'), out = document.getElementById('sync-out'), btn = document.getElementById('sync-play');
+  function setT(t) { v1.currentTime = t; v2.currentTime = t; out.textContent = t.toFixed(2) + ' s'; }
+  btn.onclick = () => { if (v1.paused) { v2.currentTime = v1.currentTime; v1.play(); v2.play(); btn.textContent = 'Pause'; } else { v1.pause(); v2.pause(); btn.textContent = 'Play both'; } };
+  document.getElementById('sync-restart').onclick = () => { setT(0); };
+  scrub.oninput = () => { v1.pause(); v2.pause(); btn.textContent = 'Play both'; setT(+scrub.value); };
+  v1.ontimeupdate = () => { if (!v1.paused) { scrub.value = v1.currentTime; out.textContent = v1.currentTime.toFixed(2) + ' s'; if (Math.abs(v2.currentTime - v1.currentTime) > 0.08) v2.currentTime = v1.currentTime; } };
+  v1.onended = () => { v2.pause(); btn.textContent = 'Play both'; };
+  // matched stills
+  const T = [['1.0', '0025'], ['3.5', '0085'], ['5.0', '0121'], ['9.3', '0224']];
+  document.getElementById('matched').innerHTML = T.map(([t, f]) => `<figure><img src="media/c/match_v1_${f}.jpg" alt="V1 at ${t} s" loading="lazy"><img src="media/c/match_v2_${f}.jpg" alt="V2 at ${t} s" loading="lazy" style="margin-top:6px"><figcaption>${t} s · top <span class="v1">V1</span> / bottom <span class="v2">V2</span></figcaption></figure>`).join('');
+  const A = ['0001', '0034', '0048', '0072'];
+  document.getElementById('a-grid').innerHTML = A.map(f => `<figure><img src="media/a/rich_physika-fx_${f}.jpg" alt="Physika rich wall frame ${f}" loading="lazy"><img src="media/a/rich_blender_${f}.jpg" alt="Blender rich wall frame ${f}" loading="lazy" style="margin-top:6px"><figcaption>Frame ${+f} · top Physika + FX / bottom Blender</figcaption></figure>`).join('');
+  fetch('v2_metrics.json').then(r => r.json()).then(m => {
+    const c = m.C || {}; if (c.bake) document.getElementById('c-bake').textContent = c.bake.seconds + ' s';
+    if (c.render) { document.getElementById('c-size').textContent = (c.render.mp4_bytes / 1e6).toFixed(2) + ' MB'; document.getElementById('c-rt').textContent = c.render.effective_s_per_frame.toFixed(1) + ' s/frame effective (' + c.render.wall_min.toFixed(0) + ' min wall)'; }
+    if (m.end_utc) document.getElementById('m-time').textContent = `16:45 → ${m.end_utc} UTC 17 Dec 2026 (${m.elapsed_min} min)`;
+  }).catch(() => {});
+</script>
+</body>
+</html>

@@ -1,0 +1,508 @@
+{
+  "version": "v2",
+  "model": "claude-opus-5-5",
+  "date": "2026-12-17",
+  "start_utc": "16:45:46",
+  "end_utc": "18:35",
+  "elapsed_min": 110,
+  "tokens": "not exposed to the agent",
+  "spend_gbp": 0,
+  "A": {
+    "sweeps": {
+      "bisect_b0_base": {
+        "accepted": 2,
+        "tried": 6,
+        "prep": "none",
+        "faces": 248
+      },
+      "bisect_b1_niche": {
+        "accepted": 0,
+        "tried": 6,
+        "prep": "none",
+        "faces": 320
+      },
+      "bisect_b1s_shallow": {
+        "accepted": 0,
+        "tried": 6,
+        "prep": "none",
+        "faces": 284
+      },
+      "bisect_b2_diamonds": {
+        "accepted": 1,
+        "tried": 6,
+        "prep": "none",
+        "faces": 312
+      },
+      "bisect_b3_roundels": {
+        "accepted": 2,
+        "tried": 6,
+        "prep": "none",
+        "faces": 408
+      },
+      "bisect_b4_pilasters": {
+        "accepted": 0,
+        "tried": 6,
+        "prep": "none",
+        "faces": 464
+      },
+      "bisect_b5_bossring": {
+        "accepted": 2,
+        "tried": 6,
+        "prep": "none",
+        "faces": 248
+      },
+      "rich_decimate_planar": {
+        "accepted": 0,
+        "tried": 25,
+        "prep": "decimate_planar",
+        "faces": 394
+      },
+      "rich_none": {
+        "accepted": 0,
+        "tried": 25,
+        "prep": "none",
+        "faces": 1178
+      },
+      "rich_r1": {
+        "accepted": 0,
+        "tried": 25,
+        "prep": "none",
+        "faces": 1080
+      },
+      "rich_r2": {
+        "accepted": 0,
+        "tried": 25,
+        "prep": "none",
+        "faces": 1080
+      },
+      "rich_voxel_0_015": {
+        "accepted": 1,
+        "tried": 25,
+        "prep": "voxel:0.015",
+        "faces": 85924
+      }
+    },
+    "flacon_v2_sweep": {
+      "accepted": 6,
+      "tried": 12
+    },
+    "decomposition": {
+      "method": "ashlar partition + island split + per-part Physika precut + cross-part Fixed bonds",
+      "source": "experiments/a-destructible/forma/sabr_wall_panel_rich.glb (V1 rich design, unmodified)",
+      "grid": [
+        5,
+        3
+      ],
+      "total_count_target": 64,
+      "density_kg_m3": 2700.0,
+      "rich_volume_m3": 1.6615,
+      "rich_mass_kg": 4486.0,
+      "parts": 15,
+      "parts_fractured": 13,
+      "parts_intact": 2,
+      "seed_tries": 37,
+      "shards": 63,
+      "joints": 258,
+      "cross_part_bonds": 152,
+      "bond_threshold_median": 1082.8012084960938,
+      "seconds_partition": 7.33,
+      "seconds_total": 16.17,
+      "fx": 0
+    },
+    "decomposition_fx_seconds": 10.79,
+    "part_records": [
+      {
+        "part": "Ashlar.000",
+        "volume_m3": 0.12416,
+        "mass_kg": 335.22,
+        "count": 5,
+        "tries": 1,
+        "ok": true,
+        "seed": 1
+      },
+      {
+        "part": "Ashlar.001",
+        "volume_m3": 0.11812,
+        "mass_kg": 318.93,
+        "count": 5,
+        "tries": 1,
+        "ok": true,
+        "seed": 1
+      },
+      {
+        "part": "Ashlar.002",
+        "volume_m3": 0.08662,
+        "mass_kg": 233.88,
+        "count": 3,
+        "tries": 1,
+        "ok": true,
+        "seed": 1
+      },
+      {
+        "part": "Ashlar.003",
+        "volume_m3": 0.11812,
+        "mass_kg": 318.93,
+        "count": 5,
+        "tries": 1,
+        "ok": true,
+        "seed": 1
+      },
+      {
+        "part": "Ashlar.004",
+        "volume_m3": 0.12416,
+        "mass_kg": 335.22,
+        "count": 5,
+        "tries": 1,
+        "ok": true,
+        "seed": 1
+      },
+      {
+        "part": "Ashlar.005",
+        "volume_m3": 0.16772,
+        "mass_kg": 452.83,
+        "count": 6,
+        "tries": 1,
+        "ok": true,
+        "seed": 1
+      },
+      {
+        "part": "Ashlar.006",
+        "volume_m3": 0.04633,
+        "mass_kg": 125.1,
+        "count": 2,
+        "tries": 12,
+        "ok": false,
+        "last_error": "select one closed solid with outward normals"
+      },
+      {
+        "part": "Ashlar.007",
+        "volume_m3": 0.04646,
+        "mass_kg": 125.44,
+        "count": 2,
+        "tries": 12,
+        "ok": false,
+        "last_error": "select one closed solid with outward normals"
+      },
+      {
+        "part": "Ashlar.008",
+        "volume_m3": 0.13008,
+        "mass_kg": 351.22,
+        "count": 5,
+        "tries": 1,
+        "ok": true,
+        "seed": 1
+      },
+      {
+        "part": "Ashlar.009",
+        "volume_m3": 0.03764,
+        "mass_kg": 101.62,
+        "count": 2,
+        "tries": 1,
+        "ok": true,
+        "seed": 1
+      },
+      {
+        "part": "Ashlar.010",
+        "volume_m3": 0.12421,
+        "mass_kg": 335.35,
+        "count": 5,
+        "tries": 1,
+        "ok": true,
+        "seed": 1
+      },
+      {
+        "part": "Ashlar.011",
+        "volume_m3": 0.14033,
+        "mass_kg": 378.9,
+        "count": 5,
+        "tries": 1,
+        "ok": true,
+        "seed": 1
+      },
+      {
+        "part": "Ashlar.012",
+        "volume_m3": 0.1235,
+        "mass_kg": 333.46,
+        "count": 5,
+        "tries": 1,
+        "ok": true,
+        "seed": 1
+      },
+      {
+        "part": "Ashlar.013",
+        "volume_m3": 0.14033,
+        "mass_kg": 378.9,
+        "count": 5,
+        "tries": 1,
+        "ok": true,
+        "seed": 1
+      },
+      {
+        "part": "Ashlar.014",
+        "volume_m3": 0.12421,
+        "mass_kg": 335.35,
+        "count": 5,
+        "tries": 1,
+        "ok": true,
+        "seed": 1
+      }
+    ],
+    "bakes": {
+      "physika": {
+        "bake_seconds": 3.9688,
+        "shards": 63,
+        "joints": 258,
+        "mass_kg": 4460.36,
+        "pre_impact_max_disp_mm": 0.01,
+        "after_median_disp_m": 2.9214
+      },
+      "blender": {
+        "bake_seconds": 5.7579,
+        "shards": 63,
+        "joints": 258,
+        "mass_kg": 4460.36,
+        "pre_impact_max_disp_mm": 0.84,
+        "after_median_disp_m": 4.3454
+      },
+      "physika-fx": {
+        "bake_seconds": 35.7577,
+        "shards": 63,
+        "joints": 258,
+        "mass_kg": 4460.36,
+        "pre_impact_max_disp_mm": 0.01,
+        "after_median_disp_m": 2.9214
+      }
+    }
+  },
+  "B": {
+    "sizes": {
+      "minaret_baked.glb": 298524,
+      "minaret_fx.bin": 221774,
+      "minaret_fx.json": 10679,
+      "app.js": 2831307
+    },
+    "fxInfo": {
+      "chips": 511,
+      "puffs": 296,
+      "fps": 12,
+      "sidecarBytes": 221774
+    },
+    "fxOff": {
+      "renderMedianMs": 0.09999999403953552,
+      "renderP95Ms": 0.20000001788139343,
+      "rafFps": 46.2
+    },
+    "fxOn": {
+      "renderMedianMs": 0.09999999403953552,
+      "renderP95Ms": 0.20000001788139343,
+      "rafFps": 58.2
+    },
+    "fxAggregate": {
+      "updates": 3600,
+      "totalMs": 81.7999999821186,
+      "perUpdateMs": 0.02272222221725517
+    },
+    "runtimeFxVisible": false,
+    "errors": [],
+    "loadMs": 749,
+    "quant_step_mm": [
+      0.275,
+      0.19,
+      0.212
+    ],
+    "chips_in_cache": 511,
+    "v1_glb_bytes": 298524
+  },
+  "C": {
+    "meta": {
+      "version": "v2",
+      "model": "claude-opus-5-5",
+      "frames": 240,
+      "sim_fps": 120,
+      "output_fps": 24,
+      "slow_motion": 5.0,
+      "impact_frame": 66,
+      "impact_screen_s": 2.708,
+      "striker": {
+        "radius": 0.15,
+        "mass_kg": 9.0,
+        "speed_m_s": 6.916
+      },
+      "flacon": {
+        "mass_kg": 90.0,
+        "source": "v2/c-cinematic/forma/vesper_flacon_v2.forma",
+        "fracture": {
+          "material": "glass",
+          "count": 80,
+          "seed": 9,
+          "strength": 0.35,
+          "detail": 3,
+          "relief": 0.8
+        }
+      },
+      "render": {
+        "engine": "CYCLES",
+        "device": "GPU",
+        "res": [
+          960,
+          540
+        ],
+        "samples": 64,
+        "denoiser": "OIDN"
+      }
+    },
+    "bake": {
+      "seconds": 17.902,
+      "breaks": 193,
+      "bodies": 75,
+      "chips": 2468,
+      "warnings": [
+        "Still moving at end: VesperFlacon shard.021, VesperFlacon shard.028, VesperFlacon shard.032, VesperFlacon shard.033, VesperFlacon shard.044, VesperFlacon shard.047, VesperFlacon shard.048, VesperFlacon shard.049"
+      ]
+    },
+    "verify": {
+      "shards": 75,
+      "pre_impact_frame": 64,
+      "max_shard_disp_mm": 0.0,
+      "median_shard_disp_mm": 0.0,
+      "chips": 2468,
+      "chips_born_before_impact": 0,
+      "first_chip_frame": 68.0
+    },
+    "render": {
+      "engine": "Cycles Metal GPU, 2 cooperative instances (use_overwrite=False, use_placeholder=True)",
+      "resolution": "960x540 rendered, Lanczos-upscaled to 1280x720 in the PIL overlay pass",
+      "samples": 16,
+      "denoiser": "OpenImageDenoise (albedo+normal)",
+      "frames": 240,
+      "start_utc": "17:37:46",
+      "last_frame_utc": "18:09:49",
+      "wall_min": 32.05,
+      "effective_s_per_frame": 8.0,
+      "contention": "D dense-contact benchmark ran concurrently for part of the render",
+      "defective_first_run": {
+        "start_utc": "16:55:39",
+        "stopped_utc": "~17:33",
+        "frames": "~119",
+        "reason": "pre-impact glass chips from Physika +10 mm contact-skin pop; kept as evidence"
+      },
+      "test_frames_s": {
+        "spp64": {
+          "f20": 8.74,
+          "f1": 17.29,
+          "f75": 40.22,
+          "f110": 62.6,
+          "f235": 25.32
+        },
+        "spp24": {
+          "f1": 9.63,
+          "f110": 28.05,
+          "f235": 9.52
+        },
+        "f110_spp24_motion_blur_off": 23.0,
+        "f110_spp24_dust_hidden": 28.2
+      },
+      "mp4_master_bytes": 42970120,
+      "mp4_master": "CRF 18, 34.4 Mbit/s",
+      "mp4_bytes": 12319788,
+      "mp4_web": "CRF 23 re-encode for showcase (film grain keeps the bitrate high)",
+      "v1_mp4_bytes": 5827443
+    }
+  },
+  "D_dense": [
+    {
+      "n": 1000,
+      "engine": "blender",
+      "trials": 3,
+      "bake_median_s": 34.906,
+      "bake_all_s": [
+        42.0441,
+        23.4557,
+        34.9063
+      ],
+      "rss_median_mb": 250.3,
+      "towers": 100,
+      "towers_toppled": 0,
+      "lateral_drift_median_mm": 1.749,
+      "lateral_drift_max_mm": 13.5,
+      "z_err_median_mm": 0.497,
+      "z_err_max_mm": 1.256,
+      "identical_across_trials": true
+    },
+    {
+      "n": 1000,
+      "engine": "physika",
+      "trials": 3,
+      "bake_median_s": 2.568,
+      "bake_all_s": [
+        1.9937,
+        2.5685,
+        5.2439
+      ],
+      "rss_median_mb": 255.9,
+      "towers": 100,
+      "towers_toppled": 0,
+      "lateral_drift_median_mm": 0.605,
+      "lateral_drift_max_mm": 2.5,
+      "z_err_median_mm": 0.483,
+      "z_err_max_mm": 0.898,
+      "identical_across_trials": true,
+      "speedup_vs_blender": 13.59
+    },
+    {
+      "n": 4000,
+      "engine": "blender",
+      "trials": 3,
+      "bake_median_s": 124.633,
+      "bake_all_s": [
+        115.4942,
+        124.6329,
+        145.209
+      ],
+      "rss_median_mb": 469.0,
+      "towers": 400,
+      "towers_toppled": 0,
+      "lateral_drift_median_mm": 1.821,
+      "lateral_drift_max_mm": 14.8,
+      "z_err_median_mm": 0.487,
+      "z_err_max_mm": 1.311,
+      "identical_across_trials": true
+    },
+    {
+      "n": 4000,
+      "engine": "physika",
+      "trials": 3,
+      "bake_median_s": 8.131,
+      "bake_all_s": [
+        8.131,
+        9.2595,
+        6.9899
+      ],
+      "rss_median_mb": 360.7,
+      "towers": 400,
+      "towers_toppled": 0,
+      "lateral_drift_median_mm": 0.505,
+      "lateral_drift_max_mm": 3.3,
+      "z_err_median_mm": 0.495,
+      "z_err_max_mm": 0.979,
+      "identical_across_trials": true,
+      "speedup_vs_blender": 15.33
+    }
+  ],
+  "D_note": "Timed while the V2 Cycles film render (2 GPU instances) was running: absolute seconds are contended; ratios and correctness are the evidence.",
+  "Tear": {
+    "new_properties": 5,
+    "cases_per_property_nightly": 1000,
+    "nightly_expects": 901246,
+    "planted": [
+      "FX1-stale-hidden-chip (caught, replayed)",
+      "FX2-birth-off-by-one (missed by uniform-time property; caught after boundary generator; replayed)"
+    ],
+    "v1_regression": {
+      "pbt": "5/5 pass",
+      "sim_controller": "200/200",
+      "export_lifecycle": "200/200"
+    },
+    "genuine_bugs": 0
+  }
+}

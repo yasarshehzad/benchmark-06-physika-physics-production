@@ -1,0 +1,878 @@
+{
+ "joints": [
+  {
+   "a": "Wedge_T0_1",
+   "b": "QuakeGround",
+   "anchor": [
+    0.5091,
+    0.5091,
+    0.02
+   ],
+   "threshold": 1821.5
+  },
+  {
+   "a": "Wedge_T0_2",
+   "b": "QuakeGround",
+   "anchor": [
+    0.0,
+    0.72,
+    0.02
+   ],
+   "threshold": 1952.7
+  },
+  {
+   "a": "Wedge_T0_3",
+   "b": "QuakeGround",
+   "anchor": [
+    -0.5091,
+    0.5091,
+    0.02
+   ],
+   "threshold": 1787.6
+  },
+  {
+   "a": "Wedge_T0_4",
+   "b": "QuakeGround",
+   "anchor": [
+    -0.72,
+    0.0,
+    0.02
+   ],
+   "threshold": 1802.8
+  },
+  {
+   "a": "Wedge_T0_5",
+   "b": "QuakeGround",
+   "anchor": [
+    -0.5091,
+    -0.5091,
+    0.02
+   ],
+   "threshold": 1831.5
+  },
+  {
+   "a": "Wedge_T0_6",
+   "b": "QuakeGround",
+   "anchor": [
+    -0.0,
+    -0.72,
+    0.02
+   ],
+   "threshold": 1686.5
+  },
+  {
+   "a": "Wedge_T0_7",
+   "b": "QuakeGround",
+   "anchor": [
+    0.5091,
+    -0.5091,
+    0.02
+   ],
+   "threshold": 1804.3
+  },
+  {
+   "a": "Wedge_T1_0",
+   "b": "Wedge_T0_0",
+   "anchor": [
+    0.6865,
+    0.1366,
+    1.0
+   ],
+   "threshold": 1539.0
+  },
+  {
+   "a": "Wedge_T1_0",
+   "b": "Wedge_T0_1",
+   "anchor": [
+    0.582,
+    0.3889,
+    1.0
+   ],
+   "threshold": 1587.9
+  },
+  {
+   "a": "Wedge_T1_1",
+   "b": "Wedge_T0_1",
+   "anchor": [
+    0.3889,
+    0.582,
+    1.0
+   ],
+   "threshold": 1378.2
+  },
+  {
+   "a": "Wedge_T1_1",
+   "b": "Wedge_T0_2",
+   "anchor": [
+    0.1366,
+    0.6865,
+    1.0
+   ],
+   "threshold": 1441.0
+  },
+  {
+   "a": "Wedge_T1_2",
+   "b": "Wedge_T0_2",
+   "anchor": [
+    -0.1366,
+    0.6865,
+    1.0
+   ],
+   "threshold": 1377.2
+  },
+  {
+   "a": "Wedge_T1_2",
+   "b": "Wedge_T0_3",
+   "anchor": [
+    -0.3889,
+    0.582,
+    1.0
+   ],
+   "threshold": 1592.9
+  },
+  {
+   "a": "Wedge_T1_3",
+   "b": "Wedge_T0_3",
+   "anchor": [
+    -0.582,
+    0.3889,
+    1.0
+   ],
+   "threshold": 1558.0
+  },
+  {
+   "a": "Wedge_T1_3",
+   "b": "Wedge_T0_4",
+   "anchor": [
+    -0.6865,
+    0.1366,
+    1.0
+   ],
+   "threshold": 1362.6
+  },
+  {
+   "a": "Wedge_T1_4",
+   "b": "Wedge_T0_4",
+   "anchor": [
+    -0.6865,
+    -0.1366,
+    1.0
+   ],
+   "threshold": 1644.7
+  },
+  {
+   "a": "Wedge_T1_4",
+   "b": "Wedge_T0_5",
+   "anchor": [
+    -0.582,
+    -0.3889,
+    1.0
+   ],
+   "threshold": 1639.4
+  },
+  {
+   "a": "Wedge_T1_5",
+   "b": "Wedge_T0_5",
+   "anchor": [
+    -0.3889,
+    -0.582,
+    1.0
+   ],
+   "threshold": 1546.2
+  },
+  {
+   "a": "Wedge_T1_5",
+   "b": "Wedge_T0_6",
+   "anchor": [
+    -0.1366,
+    -0.6865,
+    1.0
+   ],
+   "threshold": 1534.7
+  },
+  {
+   "a": "Wedge_T1_6",
+   "b": "Wedge_T0_7",
+   "anchor": [
+    0.3889,
+    -0.582,
+    1.0
+   ],
+   "threshold": 1397.2
+  },
+  {
+   "a": "Wedge_T1_6",
+   "b": "Wedge_T0_6",
+   "anchor": [
+    0.1366,
+    -0.6865,
+    1.0
+   ],
+   "threshold": 1354.5
+  },
+  {
+   "a": "Wedge_T1_7",
+   "b": "Wedge_T0_7",
+   "anchor": [
+    0.582,
+    -0.3889,
+    1.0
+   ],
+   "threshold": 1508.5
+  },
+  {
+   "a": "Wedge_T1_7",
+   "b": "Wedge_T0_0",
+   "anchor": [
+    -0.6865,
+    0.1366,
+    1.0
+   ],
+   "threshold": 1367.9
+  },
+  {
+   "a": "Wedge_T2_0",
+   "b": "Wedge_T1_0",
+   "anchor": [
+    0.6865,
+    0.1366,
+    2.0
+   ],
+   "threshold": 1407.1
+  },
+  {
+   "a": "Wedge_T2_0",
+   "b": "Wedge_T1_7",
+   "anchor": [
+    -0.6865,
+    0.1366,
+    2.0
+   ],
+   "threshold": 1422.6
+  },
+  {
+   "a": "Wedge_T2_1",
+   "b": "Wedge_T1_0",
+   "anchor": [
+    0.582,
+    0.3889,
+    2.0
+   ],
+   "threshold": 1359.0
+  },
+  {
+   "a": "Wedge_T2_1",
+   "b": "Wedge_T1_1",
+   "anchor": [
+    0.3889,
+    0.582,
+    2.0
+   ],
+   "threshold": 1489.2
+  },
+  {
+   "a": "Wedge_T2_2",
+   "b": "Wedge_T1_1",
+   "anchor": [
+    0.1366,
+    0.6865,
+    2.0
+   ],
+   "threshold": 1482.2
+  },
+  {
+   "a": "Wedge_T2_2",
+   "b": "Wedge_T1_2",
+   "anchor": [
+    -0.1366,
+    0.6865,
+    2.0
+   ],
+   "threshold": 1602.7
+  },
+  {
+   "a": "Wedge_T2_3",
+   "b": "Wedge_T1_2",
+   "anchor": [
+    -0.3889,
+    0.582,
+    2.0
+   ],
+   "threshold": 1505.7
+  },
+  {
+   "a": "Wedge_T2_3",
+   "b": "Wedge_T1_3",
+   "anchor": [
+    -0.582,
+    0.3889,
+    2.0
+   ],
+   "threshold": 1542.1
+  },
+  {
+   "a": "Wedge_T2_4",
+   "b": "Wedge_T1_3",
+   "anchor": [
+    -0.6865,
+    0.1366,
+    2.0
+   ],
+   "threshold": 1499.9
+  },
+  {
+   "a": "Wedge_T2_4",
+   "b": "Wedge_T1_4",
+   "anchor": [
+    -0.6865,
+    -0.1366,
+    2.0
+   ],
+   "threshold": 1548.7
+  },
+  {
+   "a": "Wedge_T2_5",
+   "b": "Wedge_T1_5",
+   "anchor": [
+    -0.3889,
+    -0.582,
+    2.0
+   ],
+   "threshold": 1487.2
+  },
+  {
+   "a": "Wedge_T2_5",
+   "b": "Wedge_T1_4",
+   "anchor": [
+    -0.582,
+    -0.3889,
+    2.0
+   ],
+   "threshold": 1433.4
+  },
+  {
+   "a": "Wedge_T2_6",
+   "b": "Wedge_T1_5",
+   "anchor": [
+    -0.1366,
+    -0.6865,
+    2.0
+   ],
+   "threshold": 1649.3
+  },
+  {
+   "a": "Wedge_T2_6",
+   "b": "Wedge_T1_6",
+   "anchor": [
+    0.1366,
+    -0.6865,
+    2.0
+   ],
+   "threshold": 1648.7
+  },
+  {
+   "a": "Wedge_T2_7",
+   "b": "Wedge_T1_6",
+   "anchor": [
+    0.3889,
+    -0.582,
+    2.0
+   ],
+   "threshold": 1602.1
+  },
+  {
+   "a": "Wedge_T2_7",
+   "b": "Wedge_T1_7",
+   "anchor": [
+    0.582,
+    -0.3889,
+    2.0
+   ],
+   "threshold": 1562.3
+  },
+  {
+   "a": "Wedge_T3_0",
+   "b": "Wedge_T2_0",
+   "anchor": [
+    0.6865,
+    0.1366,
+    3.0
+   ],
+   "threshold": 1444.6
+  },
+  {
+   "a": "Wedge_T3_0",
+   "b": "Wedge_T2_1",
+   "anchor": [
+    0.582,
+    0.3889,
+    3.0
+   ],
+   "threshold": 1418.9
+  },
+  {
+   "a": "Wedge_T3_1",
+   "b": "Wedge_T2_1",
+   "anchor": [
+    0.3889,
+    0.582,
+    3.0
+   ],
+   "threshold": 1436.7
+  },
+  {
+   "a": "Wedge_T3_1",
+   "b": "Wedge_T2_2",
+   "anchor": [
+    0.1366,
+    0.6865,
+    3.0
+   ],
+   "threshold": 1371.1
+  },
+  {
+   "a": "Wedge_T3_2",
+   "b": "Wedge_T2_2",
+   "anchor": [
+    -0.1366,
+    0.6865,
+    3.0
+   ],
+   "threshold": 1579.9
+  },
+  {
+   "a": "Wedge_T3_2",
+   "b": "Wedge_T2_3",
+   "anchor": [
+    -0.3889,
+    0.582,
+    3.0
+   ],
+   "threshold": 1470.1
+  },
+  {
+   "a": "Wedge_T3_3",
+   "b": "Wedge_T2_3",
+   "anchor": [
+    -0.582,
+    0.3889,
+    3.0
+   ],
+   "threshold": 1604.0
+  },
+  {
+   "a": "Wedge_T3_3",
+   "b": "Wedge_T2_4",
+   "anchor": [
+    -0.6865,
+    0.1366,
+    3.0
+   ],
+   "threshold": 1466.0
+  },
+  {
+   "a": "Wedge_T3_4",
+   "b": "Wedge_T2_4",
+   "anchor": [
+    -0.6865,
+    -0.1366,
+    3.0
+   ],
+   "threshold": 1637.4
+  },
+  {
+   "a": "Wedge_T3_4",
+   "b": "Wedge_T2_5",
+   "anchor": [
+    -0.582,
+    -0.3889,
+    3.0
+   ],
+   "threshold": 1604.2
+  },
+  {
+   "a": "Wedge_T3_5",
+   "b": "Wedge_T2_5",
+   "anchor": [
+    -0.3889,
+    -0.582,
+    3.0
+   ],
+   "threshold": 1350.2
+  },
+  {
+   "a": "Wedge_T3_5",
+   "b": "Wedge_T2_6",
+   "anchor": [
+    -0.1366,
+    -0.6865,
+    3.0
+   ],
+   "threshold": 1412.9
+  },
+  {
+   "a": "Wedge_T3_6",
+   "b": "Wedge_T2_7",
+   "anchor": [
+    0.3889,
+    -0.582,
+    3.0
+   ],
+   "threshold": 1623.1
+  },
+  {
+   "a": "Wedge_T3_6",
+   "b": "Wedge_T2_6",
+   "anchor": [
+    0.1366,
+    -0.6865,
+    3.0
+   ],
+   "threshold": 1491.0
+  },
+  {
+   "a": "Wedge_T3_7",
+   "b": "Wedge_T2_7",
+   "anchor": [
+    0.582,
+    -0.3889,
+    3.0
+   ],
+   "threshold": 1644.1
+  },
+  {
+   "a": "Wedge_T3_7",
+   "b": "Wedge_T2_0",
+   "anchor": [
+    -0.6865,
+    0.1366,
+    3.0
+   ],
+   "threshold": 1469.2
+  },
+  {
+   "a": "Wedge_T4_0",
+   "b": "Wedge_T3_0",
+   "anchor": [
+    0.6865,
+    0.1366,
+    4.0
+   ],
+   "threshold": 1371.9
+  },
+  {
+   "a": "Wedge_T4_0",
+   "b": "Wedge_T3_7",
+   "anchor": [
+    -0.6865,
+    0.1366,
+    4.0
+   ],
+   "threshold": 1538.8
+  },
+  {
+   "a": "Wedge_T4_1",
+   "b": "Wedge_T3_0",
+   "anchor": [
+    0.582,
+    0.3889,
+    4.0
+   ],
+   "threshold": 1583.6
+  },
+  {
+   "a": "Wedge_T4_1",
+   "b": "Wedge_T3_1",
+   "anchor": [
+    0.3889,
+    0.582,
+    4.0
+   ],
+   "threshold": 1430.9
+  },
+  {
+   "a": "Wedge_T4_2",
+   "b": "Wedge_T3_1",
+   "anchor": [
+    0.1366,
+    0.6865,
+    4.0
+   ],
+   "threshold": 1376.1
+  },
+  {
+   "a": "Wedge_T4_2",
+   "b": "Wedge_T3_2",
+   "anchor": [
+    -0.1366,
+    0.6865,
+    4.0
+   ],
+   "threshold": 1449.8
+  },
+  {
+   "a": "Wedge_T4_3",
+   "b": "Wedge_T3_2",
+   "anchor": [
+    -0.3889,
+    0.582,
+    4.0
+   ],
+   "threshold": 1639.2
+  },
+  {
+   "a": "Wedge_T4_3",
+   "b": "Wedge_T3_3",
+   "anchor": [
+    -0.582,
+    0.3889,
+    4.0
+   ],
+   "threshold": 1577.4
+  },
+  {
+   "a": "Wedge_T4_4",
+   "b": "Wedge_T3_3",
+   "anchor": [
+    -0.6865,
+    0.1366,
+    4.0
+   ],
+   "threshold": 1385.4
+  },
+  {
+   "a": "Wedge_T4_4",
+   "b": "Wedge_T3_4",
+   "anchor": [
+    -0.6865,
+    -0.1366,
+    4.0
+   ],
+   "threshold": 1423.9
+  },
+  {
+   "a": "Wedge_T4_5",
+   "b": "Wedge_T3_5",
+   "anchor": [
+    -0.3889,
+    -0.582,
+    4.0
+   ],
+   "threshold": 1380.3
+  },
+  {
+   "a": "Wedge_T4_5",
+   "b": "Wedge_T3_4",
+   "anchor": [
+    -0.582,
+    -0.3889,
+    4.0
+   ],
+   "threshold": 1368.0
+  },
+  {
+   "a": "Wedge_T4_6",
+   "b": "Wedge_T3_5",
+   "anchor": [
+    -0.1366,
+    -0.6865,
+    4.0
+   ],
+   "threshold": 1589.1
+  },
+  {
+   "a": "Wedge_T4_6",
+   "b": "Wedge_T3_6",
+   "anchor": [
+    0.1366,
+    -0.6865,
+    4.0
+   ],
+   "threshold": 1403.3
+  },
+  {
+   "a": "Wedge_T4_7",
+   "b": "Wedge_T3_6",
+   "anchor": [
+    0.3889,
+    -0.582,
+    4.0
+   ],
+   "threshold": 1517.8
+  },
+  {
+   "a": "Wedge_T4_7",
+   "b": "Wedge_T3_7",
+   "anchor": [
+    0.582,
+    -0.3889,
+    4.0
+   ],
+   "threshold": 1484.2
+  },
+  {
+   "a": "Balcony",
+   "b": "Wedge_T4_0",
+   "anchor": [
+    0.7,
+    0.0,
+    5.02
+   ],
+   "threshold": 1688.6
+  },
+  {
+   "a": "Balcony",
+   "b": "Wedge_T4_1",
+   "anchor": [
+    0.495,
+    0.495,
+    5.02
+   ],
+   "threshold": 1883.5
+  },
+  {
+   "a": "Balcony",
+   "b": "Wedge_T4_2",
+   "anchor": [
+    0.0,
+    0.7,
+    5.02
+   ],
+   "threshold": 1667.1
+  },
+  {
+   "a": "Balcony",
+   "b": "Wedge_T4_3",
+   "anchor": [
+    -0.495,
+    0.495,
+    5.02
+   ],
+   "threshold": 1851.7
+  },
+  {
+   "a": "Balcony",
+   "b": "Wedge_T4_4",
+   "anchor": [
+    -0.7,
+    0.0,
+    5.02
+   ],
+   "threshold": 1661.9
+  },
+  {
+   "a": "Balcony",
+   "b": "Wedge_T4_5",
+   "anchor": [
+    -0.495,
+    -0.495,
+    5.02
+   ],
+   "threshold": 1771.5
+  },
+  {
+   "a": "Balcony",
+   "b": "Wedge_T4_6",
+   "anchor": [
+    -0.0,
+    -0.7,
+    5.02
+   ],
+   "threshold": 1696.6
+  },
+  {
+   "a": "Balcony",
+   "b": "Wedge_T4_7",
+   "anchor": [
+    0.495,
+    -0.495,
+    5.02
+   ],
+   "threshold": 1717.1
+  },
+  {
+   "a": "Cap",
+   "b": "Balcony",
+   "anchor": [
+    0.55,
+    0.0,
+    5.2
+   ],
+   "threshold": 1641.3
+  },
+  {
+   "a": "Cap",
+   "b": "Balcony",
+   "anchor": [
+    0.0,
+    0.55,
+    5.2
+   ],
+   "threshold": 1591.0
+  },
+  {
+   "a": "Cap",
+   "b": "Balcony",
+   "anchor": [
+    -0.55,
+    0.0,
+    5.2
+   ],
+   "threshold": 1441.2
+  },
+  {
+   "a": "Cap",
+   "b": "Balcony",
+   "anchor": [
+    -0.0,
+    -0.55,
+    5.2
+   ],
+   "threshold": 1615.5
+  }
+ ],
+ "blocks": [
+  "Balcony",
+  "Cap",
+  "Wedge_T0_0",
+  "Wedge_T0_1",
+  "Wedge_T0_2",
+  "Wedge_T0_3",
+  "Wedge_T0_4",
+  "Wedge_T0_5",
+  "Wedge_T0_6",
+  "Wedge_T0_7",
+  "Wedge_T1_0",
+  "Wedge_T1_1",
+  "Wedge_T1_2",
+  "Wedge_T1_3",
+  "Wedge_T1_4",
+  "Wedge_T1_5",
+  "Wedge_T1_6",
+  "Wedge_T1_7",
+  "Wedge_T2_0",
+  "Wedge_T2_1",
+  "Wedge_T2_2",
+  "Wedge_T2_3",
+  "Wedge_T2_4",
+  "Wedge_T2_5",
+  "Wedge_T2_6",
+  "Wedge_T2_7",
+  "Wedge_T3_0",
+  "Wedge_T3_1",
+  "Wedge_T3_2",
+  "Wedge_T3_3",
+  "Wedge_T3_4",
+  "Wedge_T3_5",
+  "Wedge_T3_6",
+  "Wedge_T3_7",
+  "Wedge_T4_0",
+  "Wedge_T4_1",
+  "Wedge_T4_2",
+  "Wedge_T4_3",
+  "Wedge_T4_4",
+  "Wedge_T4_5",
+  "Wedge_T4_6",
+  "Wedge_T4_7"
+ ]
+}
