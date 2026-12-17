@@ -1,0 +1,51 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Minaret Fall — Baked GLB vs Runtime Rapier | E06</title>
+<link rel="icon" href="data:," />
+<link rel="stylesheet" href="style.css" />
+</head>
+<body>
+<div id="app">
+  <canvas id="view"></canvas>
+  <header class="hud top">
+    <div class="brand">
+      <span class="eyebrow">E06 · Experiment B · Earthquake study</span>
+      <h1>Minaret Fall</h1>
+      <p class="sub">Physika baked motion <span class="vs">vs</span> runtime interactive physics</p>
+    </div>
+    <div class="modes" role="tablist" aria-label="Playback mode">
+      <button id="mode-baked" class="mode active" role="tab" aria-selected="true">Baked GLB <em>Physika → glTF</em></button>
+      <button id="mode-runtime" class="mode" role="tab" aria-selected="false">Runtime Rapier <em>interactive WASM</em></button>
+    </div>
+  </header>
+
+  <aside class="hud panel">
+    <div class="stat"><label>Mode</label><b id="s-mode">Baked GLB</b></div>
+    <div class="stat"><label>Playback time</label><b id="s-time">0.00 s</b></div>
+    <div class="stat"><label id="l-primary">Mixer update</label><b id="s-primary">—</b></div>
+    <div class="stat"><label id="l-secondary">Render frame</label><b id="s-secondary">—</b></div>
+    <div class="stat"><label>Joints broken</label><b id="s-broken">baked: 68 at bake</b></div>
+    <div class="stat"><label>Minaret top</label><b id="s-top">—</b></div>
+    <div class="runtime-only">
+      <label class="slider">Quake amplitude <output id="amp-out">1.00×</output>
+        <input id="amp" type="range" min="0.4" max="1.6" step="0.05" value="1" />
+      </label>
+      <button id="reset" class="ghost">Reset runtime world</button>
+    </div>
+    <p class="note" id="note">43 sampled node animations · 144 keys @ 24 fps · 6.0 s. Deterministic: every replay is identical.</p>
+  </aside>
+
+  <footer class="hud transport">
+    <button id="play" class="round" aria-label="Play or pause">❚❚</button>
+    <button id="restart" class="round small" aria-label="Restart">↺</button>
+    <input id="scrub" type="range" min="0" max="6" step="0.01" value="0" aria-label="Timeline" />
+    <span id="clock">0.00 / 6.00 s</span>
+  </footer>
+  <div id="loading">Preparing scene…</div>
+</div>
+<script type="module" src="app.js"></script>
+</body>
+</html>

@@ -1,0 +1,12 @@
+--- /tmp/sim_good3.ts	2026-12-17 10:34:34
++++ tear/src/simController.ts	2026-12-17 10:34:34
+@@ -218,7 +218,8 @@
+     if (!finiteNumber(s.duration) || s.duration < 0 || s.duration > 3600) return { ok: false, code: "invalid-snapshot" };
+     if (typeof s.status !== "string" || !STATUSES.includes(s.status as Status)) return { ok: false, code: "invalid-snapshot" };
+     if (s.status === "error" || s.status === "baking") return { ok: false, code: "invalid-snapshot" };
+-    if (!finiteNumber(s.time) || s.time < 0 || s.time > s.duration) return { ok: false, code: "invalid-snapshot" };
++    // PLANTED DEFECT P3: upper time bound not validated on restore.
++    if (!finiteNumber(s.time) || s.time < 0) return { ok: false, code: "invalid-snapshot" };
+     if (!finiteNumber(s.epoch) || s.epoch < 0 || !Number.isInteger(s.epoch)) return { ok: false, code: "invalid-snapshot" };
+     if (s.sceneId === null && (s.status !== "idle" || s.duration !== 0)) return { ok: false, code: "invalid-snapshot" };
+     if (s.sceneId !== null && s.status === "idle") return { ok: false, code: "invalid-snapshot" };

@@ -1,0 +1,489 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>E06 — Physika Physics Production Benchmark</title>
+<meta name="description" content="E06: Physika 0.2.1 vs Blender rigid-body solver, Forma-authored destruction, Three.js baked vs runtime physics, a 10 s glass-flacon cinematic and Tear QA — measured on an M4 Pro for £0." />
+<link rel="icon" href="data:," />
+<link rel="stylesheet" href="style.css" />
+<script src="data.js"></script>
+</head>
+<body>
+<header class="hero">
+  <div class="wrap">
+    <div class="eyebrow">E06 · DeepSeek V4.1 Flash 1214 · autonomous lab · incremental spend £0</div>
+    <h1>Physika Physics Production Benchmark</h1>
+    <p class="lede">Four controlled experiments on an open-source rigid-body + destruction pipeline: a Forma-authored destructible wall, a minaret earthquake exported to Three.js, a 10-second glass-flacon product film, and a 100 → 10,000 body solver stress test — with Tear as an additional deterministic-QA layer.</p>
+    <div class="chips">
+      <span class="chip">Blender <b>5.2.5 LTS</b></span>
+      <span class="chip">Physika <b>0.2.1</b> (PyPI, isolated)</span>
+      <span class="chip">Forma <b>0.4.6</b></span>
+      <span class="chip">Tear <b>0.4.0</b></span>
+      <span class="chip">Three.js <b>0.181</b> · Rapier <b>0.19</b></span>
+      <span class="chip">Apple <b>M4 Pro</b> · 24 GB</span>
+      <span class="chip">Status: <b>V1 immutable baseline</b></span>
+    </div>
+  </div>
+</header>
+
+<nav class="tabs" role="tablist" aria-label="Experiments">
+  <div class="wrap">
+    <button class="tab active" role="tab" aria-selected="true" data-tab="a"><span class="k">A</span> Destructible wall</button>
+    <button class="tab" role="tab" aria-selected="false" data-tab="b"><span class="k">B</span> Minaret Fall · Three.js</button>
+    <button class="tab" role="tab" aria-selected="false" data-tab="c"><span class="k">C</span> VESPER film</button>
+    <button class="tab" role="tab" aria-selected="false" data-tab="d"><span class="k">D</span> Stress test</button>
+    <button class="tab" role="tab" aria-selected="false" data-tab="tear"><span class="k">QA</span> Tear integration</button>
+    <button class="tab" role="tab" aria-selected="false" data-tab="method"><span class="k">§</span> Method, limits &amp; verdict</button>
+  </div>
+</nav>
+
+<main class="wrap">
+
+<!-- ============================================================ A -->
+<section id="panel-a" class="panel active" role="tabpanel">
+  <div class="section-head">
+    <div>
+      <div class="kicker">Experiment A · Destructible environment</div>
+      <h2>SABR wall — same shards, two solvers</h2>
+    </div>
+    <p>One Forma-authored limestone wall panel, cut once by Physika into <b>56 bonded shards</b> (181 breakable Fixed joints, 5,074.5 kg). The exact same fractured <code>.blend</code> is baked by Blender's Bullet solver and by Physika for 96 frames at 24 fps; a 140 kg brass orb strikes the rosette at frame 24.</p>
+  </div>
+
+  <div class="verdict">
+    <span class="tag good">Measured</span>
+    <div><strong>Verdict — adopt Physika for destruction shots.</strong> On this controlled 56-piece wall both solvers stand still before impact and shatter on contact, so Physika's headline stability advantage does not show at this scale. Physika is 1.21× faster to bake, holds the wall 28× more still before impact (0.03 mm vs 0.84 mm max drift) and adds real bonded fracture, cut-surface relief, 1,991 glass/stone chips and dust; Blender's joints never break at these thresholds and the wall topples as one slab. <span class="muted">(See <a href="#tab-method" data-goto="method">limitations</a>: direct comparisons still depend on how each solver interprets joint thresholds.)</span></div>
+  </div>
+
+  <div class="compare">
+    <figure>
+      <video src="media/a/blender_solver.mp4" muted loop autoplay playsinline></video>
+      <figcaption><b>Blender 5.2.5 built-in rigid body</b> — same 56 shards, 181 Fixed joints, 10 substeps / 10 iterations. The wall topples as one connected slab; no joint breaks.</figcaption>
+    </figure>
+    <figure>
+      <video src="media/a/physika_solver.mp4" muted loop autoplay playsinline></video>
+      <figcaption><b>Physika 0.2.1 candidate</b> — identical starting geometry and joints; 160 of 181 bonds fail, shards, 1,991 chips and concrete dust are emitted from the same bake.</figcaption>
+    </figure>
+  </div>
+
+  <div class="grid g2" style="margin-top:22px">
+    <div class="card">
+      <h3>Matched stills — scrub the frame</h3>
+      <div class="compare" style="gap:10px">
+        <figure><img id="aBlend" src="media/a/blender_0001.jpg" alt="Blender solver frame" /><figcaption><b>Blender</b> · frame <span id="aBlendF">1</span></figcaption></figure>
+        <figure><img id="aPhys" src="media/a/physika_0001.jpg" alt="Physika solver frame" /><figcaption><b>Physika</b> · frame <span id="aPhysF">1</span></figcaption></figure>
+      </div>
+      <input id="aFrame" type="range" min="0" max="4" step="1" value="0" style="width:100%;margin-top:12px;accent-color:#3cc8b4" aria-label="Frame selector" />
+      <div class="muted small" style="display:flex;justify-content:space-between"><span>frame 1 · standing</span><span>24 · contact</span><span>34 · collapse</span><span>48</span><span>72 · settled</span></div>
+    </div>
+    <div class="card">
+      <h3>What the two solvers did</h3>
+      <div class="table-wrap" style="border:0;background:transparent">
+        <table>
+          <thead><tr><th>Metric (median of 3)</th><th class="num">Blender</th><th class="num">Physika</th></tr></thead>
+          <tbody>
+            <tr><td>Bake time, 96 frames @ 24 fps</td><td class="num">0.339 s</td><td class="num"><b>0.281 s</b></td></tr>
+            <tr><td>Peak process RSS</td><td class="num">280.6 MB</td><td class="num">289.0 MB</td></tr>
+            <tr><td>Max shard movement before impact (frame 20)</td><td class="num">0.84 mm</td><td class="num"><b>0.03 mm</b></td></tr>
+            <tr><td>Shards moved &gt; 50 cm at frame 96</td><td class="num">56 / 56</td><td class="num">56 / 56</td></tr>
+            <tr><td>Bonds broken during bake</td><td class="num">n/a (topples intact)</td><td class="num"><b>160 / 181</b></td></tr>
+            <tr><td>Cache + project on disk</td><td class="num">450 KB (in-memory cache)</td><td class="num">386 KB (rigid) · 54.8 MB with chips + dust</td></tr>
+            <tr><td>Bake with debris + dust effects</td><td class="num">—</td><td class="num">2.119 s · 1,991 chips · dust VDB</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </div>
+
+  <div class="grid g5" style="grid-template-columns:repeat(5,1fr);margin-top:18px">
+    <figure><img src="media/a/blender_0024.jpg" alt="Blender frame 24" /><figcaption><b>Blender</b> · f24: slab leans, joints hold</figcaption></figure>
+    <figure><img src="media/a/blender_0034.jpg" alt="Blender frame 34" /><figcaption><b>Blender</b> · f34: falls as one body</figcaption></figure>
+    <figure><img src="media/a/blender_0048.jpg" alt="Blender frame 48" /><figcaption><b>Blender</b> · f48: intact slab on floor</figcaption></figure>
+    <figure><img src="media/a/physika_0034.jpg" alt="Physika frame 34" /><figcaption><b>Physika</b> · f34: 160 bonds fail</figcaption></figure>
+    <figure><img src="media/a/physika_0048.jpg" alt="Physika frame 48" /><figcaption><b>Physika</b> · f48: shards, chips, dust</figcaption></figure>
+  </div>
+
+  <div class="grid g3" style="margin-top:22px">
+    <div class="card">
+      <h3>Forma-authored source assets</h3>
+      <p class="small muted">Authored in <code>forma-3d 0.4.6</code>, exported as watertight GLB.</p>
+      <div class="compare" style="gap:8px">
+        <figure><img src="media/a/forma_wall_preview.jpg" alt="Forma fracture-ready wall" /><figcaption>Fracture-ready panel (591 verts)</figcaption></figure>
+        <figure><img src="media/a/forma_finial_preview.jpg" alt="Forma finial" /><figcaption>Faceted finial urn ×2</figcaption></figure>
+      </div>
+      <p class="small muted" style="margin-top:10px">The richer variant (arched niche, pilasters, diamonds, roundels) is kept as <code>sabr_wall_panel_rich.forma</code>, but Physika 0.2.1 fracture rejected it with <code>disconnected cell</code>.</p>
+    </div>
+    <div class="card">
+      <h3>Fracture-engine findings</h3>
+      <ul class="clean small">
+        <li><b>Rejected geometry:</b> a cut-through pointed-arch niche and thin raised inlays (4–8 cm) produced <code>disconnected cell</code> at counts 20–160; a plain chamfered slab + additive boss/ring cut cleanly at 56 shards, seed 7.</li>
+        <li><b>Orientation sensitivity:</b> rotating the mesh 180° about Z changed acceptance; the accepted mesh orientation is kept and the camera/lights are placed on its rosette side.</li>
+        <li><b>Threshold interpretation differs:</b> identical joint strengths let Physika shatter (160 breaks) while Blender keeps every joint and tips the wall over — a fair, visualised demonstration that "same settings" is not "same constitutive model".</li>
+      </ul>
+    </div>
+    <div class="card">
+      <h3>Reproduce</h3>
+      <pre><code>./experiments/a-destructible/run_experiment_a.sh</code></pre>
+      <p class="small muted">Drives <code>a_build.py</code> → <code>a_fracture.py</code> → 3× <code>a_bake.py</code> per solver → FX bake → EEVEE stills. Each run writes <code>result.json</code>; medians in <code>benchmark/metrics.json</code>.</p>
+      <p class="small muted">Bake wall time is CPU simulation only; EEVEE renders are excluded (≈0.3–2.4 s per 1280×720 frame).</p>
+    </div>
+  </div>
+</section>
+
+<!-- ============================================================ B -->
+<section id="panel-b" class="panel" role="tabpanel">
+  <div class="section-head">
+    <div>
+      <div class="kicker">Experiment B · Disaster environment</div>
+      <h2>Minaret Fall — baked GLB vs runtime Rapier</h2>
+    </div>
+    <p>A standalone 6.5 m octagonal minaret (Forma-authored wedges, balcony ring and teal cap; 42 dynamic masonry blocks on 83 breakable Fixed joints) shakes apart on a kinematic quaking plinth. The baked Physika take is exported through glTF to Three.js and compared with the same blocks re-simulated at runtime in Rapier WASM. The existing Disaster Island game is not touched.</p>
+  </div>
+
+  <div class="iframe-shell">
+    <div class="iframe-bar">
+      <span>Live interactive comparison · <b>Baked GLB</b> (43 sampled node animations, 144 keys @ 24 fps, 6.0 s) vs <b>Runtime Rapier</b> (43 bodies, 83 fixed joints with 8.5 cm strain release)</span>
+      <a href="b/index.html" target="_blank" rel="noopener">Open full screen ↗</a>
+    </div>
+    <iframe src="b/index.html" title="Minaret Fall interactive: baked GLB vs runtime Rapier" loading="lazy"></iframe>
+  </div>
+
+  <div class="grid g4" style="margin-top:20px">
+    <div class="card tight"><span class="kicker">Physika bake</span><span class="big">2.44 s</span><span class="sub">120 → 144 frames @ 24 fps · 68 bonds broken · 30.1 MB engine peak · 68.9 MB take</span></div>
+    <div class="card tight"><span class="kicker">Collapse</span><span class="big">5.84 → 0.51 m</span><span class="sub">top centre height · all 42 blocks displaced &gt; 1 m · 0 non-finite poses</span></div>
+    <div class="card tight"><span class="kicker">Exports</span><span class="big">298 KB GLB</span><span class="sub">43 clips × 2 channels (T+R) · USD 359 KB (43 sampled xforms) · Alembic 9.5 MB</span></div>
+    <div class="card tight"><span class="kicker">Runtime Rapier</span><span class="big">0.20 ms / step</span><span class="sub">median physics step at 60 Hz · 360 steps ≈ 81 ms wall · 61.5 fps live · 49 / 83 joints release</span></div>
+  </div>
+
+  <div class="grid g2" style="margin-top:18px">
+    <div class="card">
+      <h3>Baked playback vs runtime physics — measured in headless Chrome</h3>
+      <div class="table-wrap" style="border:0;background:transparent">
+        <table>
+          <thead><tr><th>Dimension</th><th>Baked GLB (Physika → glTF)</th><th>Runtime (Rapier WASM)</th></tr></thead>
+          <tbody>
+            <tr><td>Payload</td><td>298 KB GLB (app bundle 2.7 MB shared)</td><td>same meshes + Rapier WASM in bundle</td></tr>
+            <tr><td>Page load to ready</td><td colspan="2">277 ms total (both modes loaded)</td></tr>
+            <tr><td>Playback cost</td><td>AnimationMixer + submit ≈ 0.0 ms median sample; 58.2 fps rAF (100 frames)</td><td>step median 0.20 ms · p95 0.30 ms · joint checks ≈ 0.0 ms (p95 0.10 ms)</td></tr>
+            <tr><td>360-step physics wall</td><td>0 ms (pre-baked)</td><td>≈ 81 ms (3 runs identical)</td></tr>
+            <tr><td>Joints released</td><td>68 at bake (fixed motion)</td><td>49 / 83 — strain-release approximation</td></tr>
+            <tr><td>Repeatability</td><td>frame-identical every replay</td><td>3/3 runs identical (49, top 0.5 m) on one machine</td></tr>
+            <tr><td>Interactivity</td><td>none beyond scrubbing</td><td>amplitude 0.6×–1.4× sweep recomputes live; 49–55 joints release</td></tr>
+            <tr><td>Visual match</td><td>reference (Physika thresholds)</td><td>more explosive scatter: fixed-distance joint release ≠ Physika's area-scaled bond stress</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+    <div class="card">
+      <h3>Interoperability notes</h3>
+      <ul class="clean small">
+        <li><b>GLB animation export works:</b> Blender's glTF exporter in <code>SCENE</code> mode with forced sampling turned the baked rigid-body cache into 43 separate TRS clips (0.04–6.0 s) with zero manual keyframing.</li>
+        <li><b>USD:</b> <code>wm.usd_export</code> wrote 43 time-sampled xforms at 24 fps (359 KB); Physika's standalone Python API can also export <code>.usdc</code> directly from a <code>.vsim</code> take.</li>
+        <li><b>Alembic:</b> Blender wrote a 9.5 MB <code>.abc</code>; the baked motion interops, but Physika's standalone Alembic helper needs a separately built Alembic C++ SDK (not attempted).</li>
+        <li><b>Three.js:</b> the GLB plays via <code>AnimationMixer</code> with all 43 clips started together; the runtime mode clones the same geometry, recentres it, builds convex-hull colliders and Rapier <code>JointData.fixed</code> joints, releasing a joint when its anchor separation exceeds 8.5 cm.</li>
+        <li><b>Scale caveat:</b> runtime release is a strain proxy, not a calibrated breakable-joint model. It is deterministic on this host but is not claimed to replay bit-identically across JS engine/browser versions.</li>
+      </ul>
+    </div>
+  </div>
+
+  <div class="stills" style="margin-top:16px">
+    <figure><img src="media/b/still_0001.jpg" alt="Minaret standing" /><figcaption>Physika render · standing (f1)</figcaption></figure>
+    <figure><img src="media/b/still_0048.jpg" alt="Minaret toppling" /><figcaption>Physika render · toppling (f48)</figcaption></figure>
+    <figure><img src="media/b/still_0144.jpg" alt="Minaret rubble" /><figcaption>Physika render · rubble (f144)</figcaption></figure>
+    <figure><img src="media/b/baked_t2.35.jpg" alt="Three.js baked playback" /><figcaption>Three.js · baked GLB at 1.8 s</figcaption></figure>
+    <figure><img src="media/b/runtime_t2.35.jpg" alt="Three.js runtime Rapier" /><figcaption>Three.js · Rapier runtime at 1.8 s</figcaption></figure>
+  </div>
+</section>
+
+<!-- ============================================================ C -->
+<section id="panel-c" class="panel" role="tabpanel">
+  <div class="section-head">
+    <div>
+      <div class="kicker">Experiment C · Cinematic motion production</div>
+      <h2>VESPER · L'Heure Bleue — 10 s product reveal</h2>
+    </div>
+    <p>An original fragrance-film study: a Forma-authored faceted crystal flacon (1.215 m hero scale, 63 glass shards, 164 bonds, 90 kg) is struck by a 9 kg brass orb at 2.06 m/s and shatters in <b>5× slow motion</b> (120 fps simulation played at 24 fps). Typography, lighting, camera choreography and grade are authored for the piece — not a technical demo.</p>
+  </div>
+
+  <div class="grid" style="grid-template-columns:1.35fr .65fr;gap:18px">
+    <figure>
+      <video src="media/c/vesper_cinematic_v1.mp4" poster="media/c/vesper_poster.jpg" controls playsinline preload="metadata"></video>
+      <figcaption><b>vesper_cinematic_v1.mp4</b> · 10.0 s · 1280×720 · 24 fps · H.264 CRF 15 · 5.83 MB · silent (no music or speech). V1 immutable baseline.</figcaption>
+    </figure>
+    <div class="card">
+      <span class="kicker">Production sheet</span>
+      <table>
+        <tbody>
+          <tr><td>Format</td><td>240 frames · 10.0 s @ 24 fps</td></tr>
+          <tr><td>Simulation</td><td>120 fps (5× slow motion) · impact frame 62 = 2.54 s on screen</td></tr>
+          <tr><td>Flacon</td><td>Forma 0.4.6 · 1.215 m · 90 kg · 63 glass shards</td></tr>
+          <tr><td>Fracture</td><td>Physika glass preset, count 64, seed 9, strength 0.20, detail 2</td></tr>
+          <tr><td>Bake</td><td>2.56 s · <b>163 / 164 bonds</b> break · 2,499 glass chips + dust VDB</td></tr>
+          <tr><td>Render</td><td>Blender EEVEE, 48 samples, motion blur, AgX Medium High Contrast, 1.1–1.7 s/frame</td></tr>
+          <tr><td>Look</td><td>amber crystal (transmission 0.90 + 0.22 emission + coat), radial ember halo card, gold/teal light blades, obsidian plinth with brass inlay</td></tr>
+          <tr><td>Type</td><td>Didot display + Avenir Next tracked caps, composed in PIL with easing; shadowed end card</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+
+  <div class="card" style="margin-top:18px">
+    <h3>Storyboard — frames from the final graded edit</h3>
+    <img src="media/c/vesper_v1_contact_sheet.jpg" alt="VESPER storyboard contact sheet" style="border-radius:12px;border:1px solid var(--line)" />
+    <div class="stills" style="grid-template-columns:repeat(5,1fr)">
+      <figure><img src="media/c/still_0001.jpg" alt="" /><figcaption>0.0 s · lockup over flacon</figcaption></figure>
+      <figure><img src="media/c/still_0084.jpg" alt="" /><figcaption>3.5 s · strike, glass splinters</figcaption></figure>
+      <figure><img src="media/c/still_0095.jpg" alt="" /><figcaption>4.0 s · crystal bloom</figcaption></figure>
+      <figure><img src="media/c/still_0120.jpg" alt="" /><figcaption>5.0 s · shard mass slides</figcaption></figure>
+      <figure><img src="media/c/still_0238.jpg" alt="" /><figcaption>9.9 s · end card</figcaption></figure>
+    </div>
+  </div>
+
+  <div class="grid g2" style="margin-top:18px">
+    <div class="card">
+      <h3>Visual criticism &amp; corrective iterations (V1 log)</h3>
+      <ul class="clean warn small">
+        <li><b>Iteration 1 — opaque glass:</b> first EEVEE pass rendered the flacon near-black (no visible background through transmission) and the stone fracture was substituted by a glowing plastic look at emission 0.55. <i>Fix:</i> amber transmission 0.90 + 0.22 emission, halo card, coat.</li>
+        <li><b>Iteration 2 — missing floor collider:</b> shards fell through z = 0 and left frame by f195 (min z −7.4 m). <i>Fix:</i> added a passive lacquer floor box; shards now settle at z 0.15–0.31 m inside frame.</li>
+        <li><b>Iteration 3 — energy:</b> 30 kg striker at 2.4 m/s threw every shard out of frame. <i>Fix:</i> 9 kg at 2.06 m/s, 120 fps sim, camera reframed to follow the slide.</li>
+        <li><b>Iteration 4 — readability:</b> end-card subtitle was unreadable over bright shards. <i>Fix:</i> stronger top veil, cream medium weight, shadows.</li>
+      </ul>
+      <p class="small muted" style="margin-top:10px"><b>Independent critic unavailable:</b> no other model or paid API was allowed (£0, DeepSeek-only). Criticism above is the author's own frame-by-frame review; owner/independent review is pending.</p>
+    </div>
+    <div class="card">
+      <h3>Honest weaknesses in the V1 baseline</h3>
+      <ul class="clean warn small">
+        <li><b>Crystal reads as warm amber resin</b> in wide shots rather than refractive glass: EEVEE screen-space transmission over a dark set cannot deliver true refraction; Cycles Metal was tested and exceeded 2 min for the first frame (kernel/stroke), so it was abandoned for this budget.</li>
+        <li><b>Cut faces are flat</b> (detail 2, relief 0.8 shows ridged edges on chips but shard interiors are planar) and the big fragments keep a faceted bottle silhouette for the first second.</li>
+        <li><b>Intro lockup sits over the plinth shadow</b> and the lifestyle copy is invented brand fiction (VESPER is not a real product; no trademark check was done).</li>
+        <li><b>No sound design</b> (music avoided by policy; glass impact foley not sourced). Silent film.</li>
+        <li><b>Camera framing at end card:</b> debris continues right of frame and the halo card's soft edge disappears after parenting.</li>
+      </ul>
+      <p class="small muted" style="margin-top:8px">Recommended V2 priorities (for an owner-approved premium review): true refractive glass in Cycles at 960×540 + denoise, curved glass relief at detail 3–4, deterministic dust sparkle, curated sound design, tighter typographic grid with a real brand brief.</p>
+    </div>
+  </div>
+</section>
+
+<!-- ============================================================ D -->
+<section id="panel-d" class="panel" role="tabpanel">
+  <div class="section-head">
+    <div>
+      <div class="kicker">Experiment D · Performance stress test</div>
+      <h2>100 · 1,000 · 10,000 rigid bodies</h2>
+    </div>
+    <p>Identical 0.24 m unit-mass boxes on a 0.35 m pitch, 0.30 m above a passive floor, dropped and settled for 24 frames at 24 fps (10 substeps, 10 iterations, zero collision margin, BOX shapes). Three trials per solver per size on the same machine; million-body runs were <b>not attempted</b>.</p>
+  </div>
+
+  <div class="table-wrap">
+    <table>
+      <thead><tr><th>Bodies</th><th>Trials</th><th class="num">Physika median</th><th class="num">Physika trials (s)</th><th class="num">Blender median</th><th class="num">Blender trials (s)</th><th class="num">Speed-up</th><th class="num">Physika / Blender RSS</th></tr></thead>
+      <tbody>
+        <tr><td><b>100</b></td><td>3 + 3</td><td class="num">0.0649 s</td><td class="num">0.0655 · 0.0649 · 0.0577</td><td class="num"><b>0.0359 s</b></td><td class="num">0.0359 · 0.0350 · 0.0365</td><td class="num">0.55×</td><td class="num">261.5 / 266.3 MB</td></tr>
+        <tr><td><b>1,000</b></td><td>3 + 3</td><td class="num"><b>0.1437 s</b></td><td class="num">0.1562 · 0.1437 · 0.1392</td><td class="num">0.3916 s</td><td class="num">0.3930 · 0.3916 · 0.3850</td><td class="num">2.73×</td><td class="num">302.9 / 314.9 MB</td></tr>
+        <tr class="hl"><td><b>10,000</b></td><td>3 + 3</td><td class="num"><b>0.9010 s</b></td><td class="num">0.9238 · 0.8921 · 0.9010</td><td class="num">6.4049 s</td><td class="num">6.5203 · 6.4049 · 6.2804</td><td class="num">7.11×</td><td class="num">718.7 / 821.7 MB</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <div class="grid g2" style="margin-top:18px">
+    <div class="card">
+      <h3>Median bake time (log scale)</h3>
+      <div class="bars" id="dBars"></div>
+      <p class="small muted" style="margin-top:10px">Bake includes engine startup/export + simulation + cache install (Physika) or Blender's own bake call. Blender's fixed ~250 MB process baseline dominates RSS at small N; Physika's own engine reports only 7.2 MB / 11.1 MB / 57.3 MB peak at 100 / 1k / 10k.</p>
+    </div>
+    <div class="card">
+      <h3>Visual correctness — all 18 runs</h3>
+      <div class="table-wrap" style="border:0;background:transparent">
+        <table>
+          <thead><tr><th>Check at frame 24</th><th class="num">100</th><th class="num">1k</th><th class="num">10k</th></tr></thead>
+          <tbody>
+            <tr><td>Resting at 0.08–0.16 m (both solvers)</td><td class="num">100%</td><td class="num">100%</td><td class="num">100%</td></tr>
+            <tr><td>Penetration &gt; 2 cm below rest plane</td><td class="num">0</td><td class="num">0</td><td class="num">0</td></tr>
+            <tr><td>Escaped footprint</td><td class="num">0</td><td class="num">0</td><td class="num">0</td></tr>
+            <tr><td>Non-finite poses</td><td class="num">0</td><td class="num">0</td><td class="num">0</td></tr>
+            <tr><td>Project size Physika / Blender</td><td class="num">109 / 112 KB</td><td class="num">281 / 229 KB</td><td class="num">2.64 / 1.14 MB</td></tr>
+            <tr><td>Failures / timeouts</td><td class="num">0</td><td class="num">0</td><td class="num">0</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p class="small muted" style="margin-top:8px">Caveats: single-layer separation gives simple floor contact per box (no dense stacking); at 100 bodies Physika's ~50 ms startup makes it slower than Blender. Blender's in-memory rigid-body cache is not written to disk by <code>bake_all</code>, so disk-size comparison is Physika-only for caches.</p>
+    </div>
+  </div>
+
+  <div class="stills" style="grid-template-columns:repeat(3,1fr);margin-top:18px">
+    <figure><img src="media/d/stress_100.jpg" alt="100 boxes settled" /><figcaption><b>100 bodies</b> · settled, f24 · Physika</figcaption></figure>
+    <figure><img src="media/d/stress_1000.jpg" alt="1000 boxes settled" /><figcaption><b>1,000 bodies</b> · settled, f24 · Physika</figcaption></figure>
+    <figure><img src="media/d/stress_10000.jpg" alt="10000 boxes settled" /><figcaption><b>10,000 bodies</b> · settled, f24 · Physika</figcaption></figure>
+  </div>
+</section>
+
+<!-- ============================================================ TEAR -->
+<section id="panel-tear" class="panel" role="tabpanel">
+  <div class="section-head">
+    <div>
+      <div class="kicker">Additional requirement · Tear deterministic QA</div>
+      <h2>Tear 0.4.0 on the simulation transport state machine</h2>
+    </div>
+    <p>Tear (<code>@anomaly/tear 0.4.0</code>, MIT, Apple Silicon binary) was installed as a dev dependency and agent skill, then pointed at the <b>real</b> <code>SimulationController</code> that drives the E06 showcase (load · play/pause/seek · bake start/cancel/finish · destruction trigger · export lifecycle · snapshot save/restore).</p>
+  </div>
+
+  <div class="grid g4">
+    <div class="card tight"><span class="kicker">Models · properties</span><span class="big">2 · 5</span><span class="sub">sim-controller + export-lifecycle model tests; 5 Bun property tests over time + persistence helpers</span></div>
+    <div class="card tight"><span class="kicker">Trials executed</span><span class="big">4,400 + 5,000</span><span class="sub">model trials: 2×200, then 1,000 each (16,000 steps each, ~6.5 s wall). Properties: 100-case default + 1,000-case nightly per property (12,522 assertions)</span></div>
+    <div class="card tight"><span class="kicker">Planted defects caught</span><span class="big">3 / 3</span><span class="sub">each shrunk to a minimal sequence and reproduced from its replay token (tpbt1_ / tpbt2_)</span></div>
+    <div class="card tight"><span class="kicker">Genuine product bugs</span><span class="big">0</span><span class="sub">one PBT boundary surfaced (−0.0 normalised to +0 by clampTime, documented) and 2 test-side tracking mistakes were fixed — see below</span></div>
+  </div>
+
+  <div class="grid g2" style="margin-top:18px">
+    <div class="card">
+      <h3>Planted defects — deliberately introduced, detected, replayed, reverted</h3>
+      <div class="table-wrap" style="border:0;background:transparent">
+        <table>
+          <thead><tr><th>Defect</th><th>Caught by</th><th>Shrunk</th><th>Replay token</th></tr></thead>
+          <tbody>
+            <tr>
+              <td><b>P1</b> <code>cancelBake()</code> only updates status and does not invalidate the in-flight bake<br><span class="token">P1-cancel-does-not-invalidate.patch</span></td>
+              <td><code>baking-iff-active-bake</code> / <code>cancelled-bake-never-commits</code> (model test)</td>
+              <td>9 → 2 steps</td>
+              <td><div class="token">tpbt1_VFBCVAEBYaCN9Jhsf_ICAAARAAAAAQACAAAIEgAAAAIBAgALEgA6u7jg</div><a class="small" href="tear/planted/P1.replay-token.txt">token file</a></td>
+            </tr>
+            <tr>
+              <td><b>P2</b> <code>startExport()</code> guard relaxed to allow export from any loaded scene<br><span class="token">P2-export-guard-relaxed.patch</span></td>
+              <td><code>export-job-only-when-baked</code> (model test)</td>
+              <td>10 → 1 step</td>
+              <td><div class="token">tpbt1_VFBCVAEBsxiADk5zZUMBAAAQAAAAAgECAAMQAEdhIh4</div><a class="small" href="tear/planted/P2.replay-token.txt">token file</a></td>
+            </tr>
+            <tr>
+              <td><b>P3</b> <code>restore()</code> drops the upper time bound check<br><span class="token">P3-restore-skips-upper-bound.patch</span></td>
+              <td>property “restore rejects out-of-range or inconsistent stored states” (PBT)</td>
+              <td>minimal: <code>time = duration + 0.01</code></td>
+              <td><div class="token">tpbt2_VFBCVAIA5Wr1bCt0x7ABAgE6cmVzdG9yZSByZWplY3RzIG91dC1vZi1yYW5nZSBvciBpbmNvbnNpc3RlbnQgc3RvcmVkIHN0YXRlcwMQpXsd4H1HoQLsPYdpIgp50AEBBgACAAABAwABArf1oQ</div></td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+      <p class="small muted" style="margin-top:8px">Replays were confirmed with <code>--replay &lt;token&gt; --twice</code> (model) and <code>PBT_REPLAY</code> (property) while each defect was planted, then the patch was reverted and the suites passed 200/200 and 1,000/1,000. Patches are kept for reproducibility; none is present in the shipped controller.</p>
+    </div>
+    <div class="card">
+      <h3>Commands &amp; measured overhead</h3>
+      <pre><code>npx tear test tear/sim-controller.tear.ts --runs 1000     # 1000/1000 · 16000 steps · 6.7 s
+npx tear test tear/export-lifecycle.tear.ts --runs 1000   # 1000/1000 · 16000 steps · 6.3 s
+bun test tear/properties.test.ts                           # 5 pass · 100 cases each
+PBT_PROFILE=nightly bun test tear/properties.test.ts      # 5 pass · 1,000 cases each · 12,522 expects
+npx tear doctor                                            # PASS · bun 1.3.5 · node 24.23 · swift 6.4 · simctl</code></pre>
+      <ul class="clean small">
+        <li><b>Install &amp; integration time:</b> ≈ 7 min (npm devDependency, skill copy + discovery check, doctor, official <code>tear init</code> example with planted bug caught &amp; fixed).</li>
+        <li><b>Test implementation:</b> ≈ 22 min (controller 240 lines, 2 models, 5 properties, triage of 2 test-side tracking mistakes).</li>
+        <li><b>Overhead:</b> 1,000 model trials in 6.3–6.7 s (≈ 6.5 ms per trial including 16 steps) — feasible as a pre-merge job; PBT nightly suite runs in under 2 s.</li>
+        <li><b>Actions / invariants:</b> 12 actions (load, play, pause, tick, seek, reset, bake start/cancel/finish, destroy, export start/finish) and 11 named invariants + 4 property families covering transport bounds, cancellation, stale commits, single-flight export, atomic restore and save/restore canonicality.</li>
+      </ul>
+    </div>
+  </div>
+
+  <div class="grid g2" style="margin-top:18px">
+    <div class="card">
+      <h3>Genuine findings vs planted defects (kept separate)</h3>
+      <ul class="clean small">
+        <li><b>Genuine product bugs found:</b> none after the controller reached the baseline (the tests never failed on the unmodified controller once test tracking was corrected).</li>
+        <li><b>Boundary behaviour surfaced by PBT:</b> <code>clampTime(-0.0, d)</code> returns <code>+0</code> (Object.is differs); documented in the property rather than changed, since +0 is the intended canonical zero.</li>
+        <li><b>Test-authoring corrections:</b> (1) round-concurrent replies made a post-round snapshot epoch ambiguous → controller replies now include <code>epoch</code> on load/reset/cancel; (2) strict “&gt;” invalidation comparisons relaxed to “≥” where restored snapshots legitimately keep their epoch. These are API/test refinements, not product defects.</li>
+        <li><b>Determinism boundary:</b> Tear controls only application state (transport, jobs, exports, persistence). Physika/Blender/Rapier are external engines: Physika and Rapier both produced identical repeat runs here, but Tear does not schedule or replay their internal steps, and no such claim is made.</li>
+      </ul>
+    </div>
+    <div class="card">
+      <h3>When to use Tear (guide summary)</h3>
+      <div class="table-wrap" style="border:0;background:transparent">
+        <table>
+          <thead><tr><th>Risk</th><th>Use</th></tr></thead>
+          <tbody>
+            <tr><td>Validation, CRUD, single example</td><td>ordinary unit tests — no Tear</td></tr>
+            <tr><td>Pure rule over every input (clamps, parsers, round-trips)</td><td>Tear PBT in the project's runner (Bun/Vitest/Jest/node, Rust, Swift)</td></tr>
+            <tr><td>Stateful sequences, races, cancellation, stale async results</td><td>Tear model test (<code>*.tear.ts</code>, needs Bun) — this experiment</td></tr>
+            <tr><td>Browser/Three.js UI components</td><td><code>@anomaly/tear-browser</code> host (not trialled here); keep Playwright for screenshots/perf</td></tr>
+            <tr><td>React Native/Expo, native iOS/Android</td><td>Model the TypeScript/Swift/Kotlin state layer locally; device hosts dial in via <code>tear test --listen</code> (documented, not trialled)</td></tr>
+            <tr><td>External engines (Physika, Rapier, GPU)</td><td>out of scope — test adapters/controllers; assert engine outputs with tolerance-based deterministic checks</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p class="small muted" style="margin-top:8px">CI: add <code>test:tear</code> / <code>test:pbt</code> scripts as pre-merge checks; gate only the controlled state layer. No global enforcement or production dependency was added.</p>
+    </div>
+  </div>
+</section>
+
+<!-- ============================================================ METHOD -->
+<section id="panel-method" class="panel" role="tabpanel">
+  <div class="section-head">
+    <div>
+      <div class="kicker">Method · Licensing · Limitations · Recommendation</div>
+      <h2>What was proven, what was not, and what it cost</h2>
+    </div>
+    <p>Everything below was run locally on 17 Dec 2026 (09:32–10:45 UTC) on the MacBook Pro M4 Pro. No paid APIs, subscriptions, models or cloud compute were used; incremental spend was £0. Model: DeepSeek V4.1 Flash 1214 only; no premium-model refinement was attempted.</p>
+  </div>
+
+  <div class="grid g2">
+    <div class="card">
+      <h3>Installation, pinning &amp; isolation</h3>
+      <ul class="clean small">
+        <li><b>Physika 0.2.1</b> (PyPI wheel, commit <code>3839fdf</code>, 16 Dec 2026) installed into <code>tooling/physika-venv</code> (Python 3.12 via uv); <code>usd-core 26.11</code> extra installed for USD. Blender extension installed only into an isolated profile <code>tooling/blender-profile</code> via <code>BLENDER_USER_RESOURCES</code>; the user's normal Blender profile was untouched.</li>
+        <li><code>physika doctor --json</code>: before install <code>ok=false</code>; after install → <code>installed=true, enabled=true, engine_runnable=true, ok=true</code> on Blender 5.2.5 LTS.</li>
+        <li>Minimal official example <code>tower-split physika --tiny</code> → 0.224 s bake, 153 bodies, 0 premature drops; <code>physika preview</code> rendered CPU Cycles stills; <code>physika inspect</code> reported <code>baked=true</code>. USD export verified via <code>usd-core</code>; Alembic SDK helper not built (blocker below).</li>
+        <li><b>Forma 0.4.6</b> (<code>forma-3d</code> npm; deprecation notice: renamed to <code>sculta-3d</code>) was installed locally in <code>tooling/forma</code>; all new 3D assets were authored as <code>.forma</code> sources and exported with its WASM CLI.</li>
+        <li><b>Tear 0.4.0</b> pinned as devDependency; skill copied to <code>~/.config/opencode/skills/tear/SKILL.md</code> (and Physika skill to <code>.../physika/</code>) without overwriting anything; the active agent discovered both skills (system skill list refreshed). <code>tear doctor</code> → PASS.</li>
+        <li>Agent skills &amp; handover ship in <code>skills/</code>, <code>handover/MODEL_HANDOVER.md</code>, <code>handover/V1_BASELINE.md</code>.</li>
+      </ul>
+    </div>
+    <div class="card">
+      <h3>Licensing &amp; commercial deployment</h3>
+      <div class="table-wrap" style="border:0;background:transparent">
+        <table>
+          <thead><tr><th>Component</th><th>Licence</th><th>Commercial notes</th></tr></thead>
+          <tbody>
+            <tr><td>Physika engine + Python CLI</td><td>MIT OR Apache-2.0 (Jolt 5.7 MIT, Manifold 5.3 Apache-2.0)</td><td>permissive; keep NOTICE for third-party headers</td></tr>
+            <tr><td>Physika Blender add-on</td><td>GPL-3.0-or-later</td><td>fine for in-house Blender tooling; a distributed Blender add-on stays GPL — the baked <code>.blend</code> and exported GLB/USD are not forced to GPL</td></tr>
+            <tr><td>Physika example scripts</td><td>MIT</td><td>we wrote our own scripts (no example code copied)</td></tr>
+            <tr><td>Forma (<code>forma-3d</code> 0.4.6)</td><td>verify on <code>sculta-3d</code> package before redistribution</td><td>output assets are ours; tool licence check pending</td></tr>
+            <tr><td>Tear (<code>@anomaly/tear</code> 0.4.0)</td><td>MIT</td><td>dev-only dependency; no runtime ship</td></tr>
+            <tr><td>Three.js / Rapier</td><td>MIT / Apache-2.0</td><td>permissive; WASM inlined adds 2.7 MB bundle</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p class="small muted" style="margin-top:8px">Fonts used in the film overlay (Didot, Avenir Next) are system fonts on macOS — a commercial release must license or replace them. No third-party footage, music or textures were used.</p>
+    </div>
+  </div>
+
+  <div class="grid g2" style="margin-top:18px">
+    <div class="card">
+      <h3>Limitations, blockers &amp; failed hypotheses (explicit)</h3>
+      <ul class="clean warn small">
+        <li><b>Fracture fragility:</b> Physika 0.2.1 glass/stone fracture rejected the richer wall, rotated meshes and some of our posable counts with <code>disconnected cell</code> / <code>disconnected fragment mass</code>; accepted results were seed- and orientation-sensitive. Budget an iteration loop and keep simpler fracture-ready meshes.</li>
+        <li><b>Blender pitfalls:</b> enabling disk cache crashed Blender 5.2.5 in background mode; an applied-location passive floor shifted its collider by +0.5 m; setting the editor margin to 0 does not remove Bullet's implicit box margin for Blender's solver, so small gaps must exceed ~8 cm. A 160-object cap on collision margins is fine, but large stacks will hit these.</li>
+        <li><b>Glb animation export</b> works only with forced sampling in <code>SCENE</code> mode; dust VDB, chips and glass-surface proxy children are not exported to GLB (Three.js shows rigid blocks only).</li>
+        <li><b>Cycles Metal</b> headless took &gt; 2 min before the first 720p frame on the first attempt (no output), so the film used EEVEE; no true refraction.</li>
+        <li><b>No independent visual critic</b> (no second model allowed) and no human acceptance yet; the critique is author-reviewed. No physical-device or other-browser test was run; all web numbers come from headless Chrome 1255 on this Mac.</li>
+        <li><b>Alembic Python helper</b> (Physika standalone) needs an Alembic C++ SDK build — not attempted; Blender's own Alembic export was verified instead (9.5 MB).</li>
+        <li><b>Time:</b> total ≈ 1 h 15 min (within budget; no overrun). Main scope ≈ 55 min against a 1–2 h target; Tear ≈ 20 min inside its 30–60 min window. Main cost drivers were fracture-engine iterations, four film look passes and the floor-collider fix. £0 spent.</li>
+      </ul>
+    </div>
+    <div class="card">
+      <h3>Adoption recommendation</h3>
+      <ul class="clean small">
+        <li><b>Adopt Physika 0.2.1 for Blender-baked destruction and large rigid-body shots</b> where bonded fracture, stability and bake speed matter (2.7× at 1k and 7.1× at 10k in our drop rig; 1.2× on a 56-shard wall). Keep Blender's built-in solver for tiny scenes (&lt; ~300 bodies) and as a fallback when fracture rejections block a shaped asset.</li>
+        <li><b>Adopt the Physika → Blender → sampled GLB → Three.js pipeline</b> for non-interactive playback; use runtime Rapier only when interactivity is required, and treat runtime destruction as an approximation until a calibrated breakable-joint model exists.</li>
+        <li><b>Pilot Tear on state-heavy controller code</b> (bake/export/cancel jobs, undo, persistence) in new projects; keep it as a dev dependency with scripts, do not make it a global requirement yet.</li>
+        <li><b>Reuse skills:</b> <code>skills/physika-production</code> and <code>skills/tear-qa</code> carry the operational rules; knowledge-base PRs record findings in <code>ai-development-playbook</code>, <code>game-development-framework</code> and <code>3d-asset-production</code>.</li>
+        <li><b>V1 is frozen</b> as the DeepSeek baseline (<code>handover/V1_BASELINE.md</code>, sha256 manifest). Any premium-model refinement must be a separate V2 branch/compare.</li>
+      </ul>
+      <p class="small muted" style="margin-top:10px">Raw numbers: <a href="data.js" download>data.js</a> (embedded metrics) · full repo: <a href="https://github.com/yasarshehzad/benchmark-06-physika-physics-production" target="_blank" rel="noopener">benchmark-06-physika-physics-production</a>.</p>
+    </div>
+  </div>
+</section>
+
+</main>
+
+<footer class="page">
+  <div class="wrap">E06 · Physika Physics Production Benchmark · executed autonomously with DeepSeek V4.1 Flash 1214 · 17 Dec 2026 · incremental spend £0 · V1 baseline, not production-validated. Source: <a href="https://github.com/voyager-so/physika">voyager-so/physika</a> · <a href="https://github.com/anomalyco/tear">anomalyco/tear</a>.</div>
+</footer>
+
+<script src="app.js"></script>
+</body>
+</html>

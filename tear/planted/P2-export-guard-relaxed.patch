@@ -1,0 +1,12 @@
+--- tear/baseline/simController.v1.ts	2026-12-17 10:34:25
++++ tear/src/simController.ts	2026-12-17 10:34:25
+@@ -178,7 +178,8 @@
+ 
+   // ---------------------------------------------------------------- export lifecycle
+   startExport(format: string): Reply {
+-    if (this.status !== "baked" || !this.baked) return { ok: false, code: "not-baked" };
++    // PLANTED DEFECT P2: export guard relaxed to any loaded scene.
++    if (this.sceneId === null) return { ok: false, code: "not-baked" };
+     if (this.exportJob) return { ok: false, code: "export-busy" };
+     if (!FORMATS.includes(format as ExportFormat)) return { ok: false, code: "invalid-format" };
+     const job: ExportJob = { id: ++this.jobSeq, format: format as ExportFormat, epoch: this.epoch };

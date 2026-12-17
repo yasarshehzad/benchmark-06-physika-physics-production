@@ -1,0 +1,12 @@
+--- tear/baseline/simController.v1.ts	2026-12-17 10:27:06
++++ tear/src/simController.ts	2026-12-17 10:27:06
+@@ -146,8 +146,7 @@
+     if (!this.activeBake) return { ok: false, code: "no-bake" };
+     if (jobId !== undefined && jobId !== this.activeBake.id) return { ok: false, code: "job-mismatch" };
+     const id = this.activeBake.id;
+-    this.epoch += 1;                  // any completion still in flight is now stale
+-    this.activeBake = null;
++    // PLANTED DEFECT P1: cancel only updates the UI status; the in-flight job is not invalidated.
+     this.status = this.sceneId === null ? "idle" : "ready";
+     return { ok: true, cancelled: id, epoch: this.epoch };
+   }
